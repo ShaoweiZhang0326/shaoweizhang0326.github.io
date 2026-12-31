@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('portfolio.lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<meta name="theme-color" content="#080b12">
+<title>Debate4MATH · 这一步推理，真的成立吗？ | Shaowei Zhang</title>
+<meta name="description" content="让两个智能体逐步辩论，把数学推理中的分歧转化为训练反馈。">
+<meta name="author" content="Shaowei Zhang">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Debate4MATH · 这一步推理，真的成立吗？ | Shaowei Zhang">
+<meta property="og:description" content="让两个智能体逐步辩论，把数学推理中的分歧转化为训练反馈。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2072%2072%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20rx%3D%2215%22%20fill%3D%22%230d101a%22%2F%3E%3Cg%20transform%3D%22translate(6%2018)%22%20fill%3D%22%23f6f7fb%22%3E%3Cpath%20d%3D%22M8%202H31L26%209H12L9%2014H23L27%2018L17%2034H0L5%2027H13L17%2021H4L0%2016Z%22%2F%3E%0A%20%20%20%20%20%3Cpath%20d%3D%22M35%202H60L55%2010L34%2027H51L46%2034H21L26%2026L47%209H30Z%22%20fill%3D%22%23a7b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>@layer original{*,*::after,*::before{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,h1,h2,h3,p,ol,ul,figure,blockquote,dl,dd{margin:0}
+body{font:400 1rem/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s,border-color .2s,background-color .2s}
+img,svg,canvas{display:block;max-width:100%}
+svg{flex:none}
+.icon{height:1.22em;width:1.22em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[hidden],:lang(zh) .lang-en,html[lang="en"] .lang-zh{display:none!important}
+::selection{background:var(--selection);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.skip{position:fixed;top:.6rem;left:1rem;transform:translateY(-160%);z-index:100;padding:.7rem 1rem;color:white;background:var(--ink)}
+.skip:focus{transform:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+:root{
+ color-scheme:dark;
+ --sans:Inter,"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ --ink:#f6f7fb;--muted:#b6becf;--accent:#a7b7ff;--paper:#080a10;--rule:#252934;--selection:#3a4779;
+ --frame:min(85%,1380px)
+}
+body{background:var(--paper);text-rendering:optimizeLegibility}
+a:hover,button:hover{color:var(--accent)}
+.wrap{width:var(--frame);margin:0 auto}
+.night{min-height:100svh;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;position:relative;background:radial-gradient(ellipse at 76% 50%,#18183191 0,transparent 53%),linear-gradient(140deg,#07090f,#0a0d15 88%,#090b12)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bar,.bar nav,.lang,.actions,.base,.button,.section-head,.links,.links a,.links button,.acl,.foot,.mail,.address,.diahead{display:flex;align-items:center}
+.bar{height:clamp(74px,10vh,104px);flex:none;position:relative;z-index:3}
+.mark{color:white}
+.sz{width:51px}
+.bar nav{gap:clamp(1.7rem,3.1vw,3.8rem);margin-left:auto}
+.bar nav a,.lang{font-size:.965rem;padding-block:.45rem;font-weight:450;white-space:nowrap;color:#c4c9d4}
+.bar nav a:hover,.bar nav a[aria-current],.lang:hover{color:white}
+.lang{gap:.54em;font-size:.9rem;margin-left:clamp(1.7rem,3.1vw,3.8rem)}
+.lang:before{content:'';border-left:1px solid #ffffff40;height:1rem;margin-right:clamp(.8rem,1.65vw,1.7rem)}
+.hero{display:grid;grid-template-columns:43% 57%;flex:1;align-items:center;position:relative}
+.intro{position:relative;z-index:1}
+h1{font-weight:600;line-height:.98;font-size:clamp(4rem,8.25vw,8.8rem);letter-spacing:-.051em;word-spacing:.025em;margin-left:-.046em}
+.period{color:var(--accent)}
+.split{display:block}
+.bio{margin-top:clamp(1.6rem,2.5vw,2.5rem);font-size:clamp(1.03rem,1.4vw,1.34rem);line-height:1.6;color:#c3cad9;letter-spacing:.025em;text-wrap:balance}
+:lang(en) .bio{letter-spacing:0}
+.actions{gap:.9rem;margin-top:clamp(1.8rem,2.85vw,2.7rem);flex-wrap:wrap}
+.button{min-height:3rem;gap:.62rem;font-weight:500;font-size:.97rem;border:1px solid #ffffff40;border-radius:2rem;padding:.67rem 1.45rem;white-space:nowrap;justify-content:center;line-height:1.4}
+.button.fill{background:var(--ink);color:#080a12;border-color:var(--ink)}
+.button.fill:hover{background:#d8deff;border-color:#d8deff}
+.button:not(.fill):hover{background:#ffffff0c;border-color:#e5e8f9;color:white}
+.orbit{position:relative;width:123%;margin:-5% -11.5%;aspect-ratio:640 / 535;transform:translateX(3%);align-self:center}
+#particles{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.base{height:clamp(76px,10vh,104px);flex:none;justify-content:flex-end;position:relative;z-index:2}
+.motion{border-radius:50%;border:1px solid #ffffff38;display:grid;place-items:center;width:37px;height:37px;color:#ced5e6}
+.motion:hover{border-color:white;color:white}
+.motion:not(.paused) .play,.paused .stop{display:none}
+.publications{padding-block:clamp(4rem,7.4vw,8rem)}
+.interests{margin-bottom:clamp(3.25rem,5.4vw,5.5rem);scroll-margin-top:clamp(2rem,4vw,4rem)}
+.interests h2{font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:.02em;color:var(--accent)}
+.interests ul{list-style:none;display:flex;align-items:baseline;flex-wrap:wrap;gap:.65rem clamp(1.35rem,3.5vw,3.8rem);margin-top:1rem;padding:0}
+.interests li{font-size:clamp(1.1rem,1.48vw,1.42rem);line-height:1.6;letter-spacing:-.01em;text-wrap:pretty}
+.interests .scope{color:var(--muted)}
+.section-head,.address,.diahead{justify-content:space-between;gap:1.2rem}
+.section-head{padding-bottom:clamp(2.2rem,3.8vw,4rem)}
+h2{font-size:clamp(1.95rem,3vw,3.2rem);letter-spacing:-.04em;font-weight:550;line-height:1.16}
+.acl{gap:.55rem;font-size:.95rem;color:#c1c9db}
+.entry{display:grid;grid-template-columns:23% 1fr;border-top:1px solid var(--rule);padding-block:clamp(2.15rem,3.6vw,3.8rem)}
+.entry:last-child{padding-bottom:0}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:.36rem;color:var(--muted);font-size:.95rem}
+.meta time{font-size:1.35rem;font-weight:500;line-height:1.4;color:var(--ink);font-variant-numeric:tabular-nums}
+.publication-text{max-width:58rem}
+.entry h3{font-size:clamp(1.28rem,1.94vw,1.92rem);letter-spacing:-.023em;font-weight:500;line-height:1.3;text-wrap:pretty}
+.authors{color:var(--muted);font-size:1rem;line-height:1.74;margin-top:.93rem}
+.authors strong{font-weight:500;color:#e4eafb}
+.more{margin-left:.45em;border-bottom:1px dashed #858ca4;font-size:.925rem;line-height:1.5}
+.equal{display:inline-block;margin-left:.72em;font-size:.9rem}
+.links{flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.08rem}
+.links a,.links button{gap:.44rem;min-height:2rem;font-size:.925rem;color:var(--accent)}
+.links a:hover,.links button:hover{color:white}
+footer{background:#0d1018;border-top:1px solid var(--rule)}
+.address{padding-block:clamp(3.75rem,6.2vw,7.5rem);flex-wrap:wrap}
+.mail{gap:.6rem}
+.mail a{font-size:clamp(1.3rem,2.15vw,2.42rem);line-height:1.45;letter-spacing:-.03em}
+.mail button,.dismiss{color:var(--muted);padding:.62rem}
+.mail button:hover,.dismiss:hover{color:white}
+.foot{font-size:.9rem;padding:1.8rem 0 2.2rem;gap:2rem;border-top:1px solid var(--rule);color:var(--muted)}
+.foot a:last-child{margin-left:auto}
+dialog{border-radius:18px;margin:auto;width:min(90%,620px);padding:1.55rem;background:#111520;color:var(--ink);border:1px solid #34394b}
+dialog::backdrop{background:#0009;backdrop-filter:blur(6px)}
+dialog h3{font-size:1.42rem;font-weight:500}
+dialog .button{min-height:2.55rem}
+#citation{white-space:pre-wrap;overflow-wrap:anywhere;max-height:51svh;overflow-y:auto;background:#0a0c13;padding:1.15rem;font:.92rem/1.65 ui-monospace,Menlo,monospace;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);background:var(--ink);color:#01040a;border-radius:1.6rem;font-size:.93rem;padding:.6rem 1.4rem;z-index:20}
+.toast:empty{display:none}
+}
+@media(min-width:801px) and (max-height:810px){
+ .orbit{width:min(123%,102vh);margin-block:-6%;margin-inline:auto;left:50%;transform:translateX(-47%)}
+ .hero{min-height:0}
+}
+@media(min-width:801px) and (max-width:1090px){
+ :root{--frame:89%}
+ .hero{grid-template-columns:45% 55%}
+ .button{padding:.7rem 1.08rem;font-size:.92rem}
+ .orbit{width:122%;margin-inline:-11%;left:0;transform:translateX(2%)}
+ .bio{font-size:1rem}
+ .entry{grid-template-columns:24% 1fr}
+}
+@media(max-width:1120px){
+ html[lang=en] .interests ul{flex-direction:column;gap:.6rem}
+}
+@media(max-width:800px){
+ .interests ul{flex-direction:column;gap:.6rem}
+ .interests li{font-size:1.065rem}
+ .interests{margin-bottom:2.75rem}
+ :root{--frame:87%}
+ .night{background:radial-gradient(ellipse at 52% 37%,#17172eac,transparent 65%),#080b12}
+ .bar{height:70px}
+ .sz{width:43px}
+ .hero{padding:0 0 1.1rem;display:flex;flex-direction:column;justify-content:center;gap:0}
+ .orbit{order:1;width:min(124%,73svh,625px);margin:-3% auto 0;transform:none;flex:none;align-self:center;margin-inline:-12%}
+ .intro{width:100%;order:2;text-align:center;margin:-.7rem auto 0}
+ h1{font-size:clamp(2.55rem,10.68vw,4.85rem);white-space:nowrap;letter-spacing:-.052em;line-height:1.08}
+ .split{display:inline}
+ .bio{font-size:clamp(1rem,2.45vw,1.15rem);margin-top:1.05rem;letter-spacing:.01em}
+ .actions{margin-top:1.7rem;justify-content:center}
+ .button{font-size:.94rem;padding:.7rem 1.25rem;min-height:46px}
+ .base{height:70px}
+ .motion{width:34px;height:34px}
+ .entry{grid-template-columns:1fr;gap:1em}
+ .meta{flex-direction:row;gap:.72rem;align-items:baseline;font-size:.9rem}
+ .meta time{font-size:.97rem}
+ .entry h3{font-size:clamp(1.24rem,3.45vw,1.55rem)}
+ .authors{font-size:.96rem}
+ .address{align-items:start;flex-direction:column;gap:1.5rem}
+ .publications{padding-block:3.5rem}
+ .mail a{font-size:1.55rem}
+}
+@media(max-width:520px){
+ .bar{height:64px}.sz{width:38px}
+ .bar nav,.lang{font-size:.88rem}.bar nav{gap:1.26rem}.bar nav a{font-size:.875rem}
+ .lang{margin-left:1.25rem;gap:.42rem}
+ .lang:before{margin-right:.45rem}
+ .hero{padding-bottom:0}
+ .orbit{width:min(125%,68svh);margin-top:-4%}
+ .intro{margin-top:.2rem}
+ .bio{font-size:.955rem}
+ .actions{gap:.73rem}
+ .button{min-height:45px;padding:.7rem 1.1rem;font-size:.91rem;gap:.5rem}
+ .base{height:68px}
+ .acl{font-size:.89rem}
+ .section-head{gap:.85rem;flex-wrap:wrap}
+ .foot{font-size:.85rem;gap:.85rem;flex-wrap:wrap}
+ .links{gap:.6rem 1.34rem}
+ h2{font-size:1.8rem}
+}
+@media(max-width:375px){
+ .bar nav{gap:1.02rem}
+ .lang{margin-left:1rem}.lang .icon,.lang:before{display:none}
+ .button{min-height:43px;font-size:.875rem;padding:.65rem .9rem}
+ h1{font-size:10.6vw}
+ .bio{font-size:.89rem}
+ .actions{gap:.54rem}
+ .mail a{font-size:1.35rem}
+}
+@media print{
+ :root{color-scheme:light;--paper:white;--ink:#111;--muted:#222;--accent:#233ea1;--rule:#bbc1ce;--frame:94%}
+ .night,footer{background:white;min-height:0}
+ .hero{display:block}
+ .intro{text-align:left}
+ .bar,.base,.orbit,#sky,.links,.actions,button,.foot,.equal{display:none}
+ .split{display:inline}
+ .authors strong,.bio{color:var(--ink)}
+ h1{font-size:2.65rem}
+ .entry,.address,.publications{padding-block:1.15rem;break-inside:avoid}
+ .intro{margin-top:1.5rem}
+ .section-head{padding-bottom:1rem}
+ .interests{margin-bottom:1.6rem;break-inside:avoid}
+ .interests li{font-size:1rem}
+}
+.links .overview{color:var(--ink)}
+.links .overview:hover{color:var(--accent)}
+@media(max-width:540px){
+ .publication-text .links{gap:.35rem 1rem}
+ .publication-text .links a,.publication-text .links button{font-size:.9rem;gap:.35em}
+}
+@media(max-width:440px){
+ .publication-text .links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(1.75rem,8vw,3rem)}
+}
+.publication-text h3 a,.reference h3 a{display:block}
+.skip{background:var(--paper);color:var(--ink)}
+.example{background:linear-gradient(112deg,color-mix(in srgb,var(--accent) 6%,#0d1018),#0e1119);border-radius:3px;padding:clamp(1.25rem,2.7vw,2.35rem)}
+.example em{font-style:normal;color:var(--accent)}
+.example .label{color:var(--accent);font-size:.93rem}
+.math .phrase{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.phrase{display:block;font-size:1.32rem;line-height:1.5;margin:.38rem 0 .7rem;color:var(--ink);text-wrap:pretty}
+.math .phrase,.example>.phrase{font-size:clamp(1.35rem,1.8vw,1.64rem)}
+.example>.phrase{margin-top:.4rem;margin-bottom:0}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding-top:1.5rem;margin-top:1.45rem;border-top:1px solid #ffffff23}
+.story .cases p{font-size:1rem;line-height:1.78;color:#b9c2d5}
+
+
+.paper-figure{display:block;position:relative;overflow:hidden;border-radius:12px;border:1px solid #ffffff1d;background:#101621;cursor:zoom-in;color:#bac5d6;line-height:1;width:100%;text-align:left}
+.paper-figure:hover{border-color:var(--hue,var(--accent));color:white}
+.paper-figure>span,.figure-zoomed>span{display:block}
+.paper-figure>span svg,.figure-zoomed svg{display:block;width:100%;height:auto;letter-spacing:normal}
+.paper-figure .enlarge{position:absolute;right:5%;top:7.5%;width:5.3%;height:auto}
+.entry .paper-figure{position:absolute;top:50%;transform:translateY(-50%);left:0;width:31.5%}
+.publications .entry{padding-left:36%}
+.entry .links{column-gap:clamp(.95rem,1.9vw,1.8rem)}
+#cover{margin:0;display:block;grid-column:2;grid-row:1;align-self:center;justify-self:end;max-width:100%;width:100%}
+#cover figcaption{margin-top:.7rem;text-align:right}
+#cover .paper-figure{--hue:var(--accent)}
+.title-block .words{padding-right:clamp(1.5rem,4vw,4.2rem);grid-row:1}
+.figure-source{color:var(--muted);font-size:.9rem;line-height:1.6;text-decoration:underline;text-decoration-color:#8695b88a;text-underline-offset:.25em}
+.figure-source:hover{color:var(--ink)}
+#figzoom{width:min(95vw,clamp(456px,69svh,660px));max-width:95vw;max-height:92svh;overscroll-behavior:contain;padding:0;border-color:#32394c;background:#0e131f;scrollbar-color:#535d73 #111522}
+@media(min-width:541px){#figzoom:has([data-large="hallomtbench"]:not([hidden])){width:min(95vw,clamp(420px,56svh,580px))}}
+body:has(#figzoom[open]){overflow:hidden}
+#figzoom .diahead{position:sticky;top:0;background:#0e131ff7;gap:.55rem;padding:.7rem .95rem .7rem 1.45rem;border-bottom:1px solid var(--rule);z-index:1}
+#figzoom h3{font-size:clamp(1.03rem,2.1vw,1.23rem);font-weight:550;line-height:1.36;text-wrap:balance}
+#figzoom .dismiss{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+#figzoom figcaption{padding:1.15rem 1.5rem 1.4rem;border-top:1px solid var(--rule);font-size:1rem;color:#d4dbea;line-height:1.65}
+#figzoom .figure-original{margin-top:.55rem;font-size:.91rem;color:var(--muted)}
+#figzoom .figure-source{color:#b5ccff}
+#figzoom .figure-zoomed{overflow-x:auto;overscroll-behavior-x:contain}
+#figzoom .figure-zoomed>span{min-width:0}
+@media(max-width:1000px){
+ .entry .paper-figure{width:33.5%}
+ .publications .entry{padding-left:37.3%}
+ .entry .links{column-gap:1rem}
+ .entry .links a,.entry .links button{gap:.36rem}
+}
+@media(max-width:800px){
+ .publications .entry{display:flex;flex-direction:column;padding:1.85rem 0 1.8rem}
+ .entry .meta{min-height:0;padding:0;margin-bottom:1.14rem}
+ .entry .paper-figure{position:relative;top:auto;left:auto;transform:none;width:min(100%,27rem);margin:0 0 1.25rem}
+ .title-block .words{padding:0}
+ .masthead .title-block{padding-top:clamp(1.8rem,6vw,3rem);gap:2.4rem;padding-bottom:2.4rem}
+ #cover{order:2;width:min(100%,510px);margin:0;align-self:flex-start}
+ #cover figcaption{text-align:left}
+}
+@media(max-width:540px){
+ .entry .paper-figure{width:100%}
+ #figzoom .diahead{padding:.55rem .56rem .55rem 1.1rem}
+ #figzoom figcaption{padding:1rem}
+}
+@media print{#figzoom,.paper-figure,#cover{display:none}.publications .entry{padding-left:0}}
+
+:root{--bar-space:clamp(74px,10vh,104px);--slim:62px;--landing:calc(var(--slim) + clamp(1.65rem,3.2vw,3rem))}
+@media screen{
+ .night,.masthead{padding-top:var(--bar-space)}
+ .bar{position:fixed;inset:0 0 auto;z-index:10;isolation:isolate;height:var(--bar-space);transition:height .2s}
+ .bar::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:#090c14ed;border-bottom:1px solid #ffffff16;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transition:opacity .18s;pointer-events:none}
+ .bar.compact{height:var(--slim)}
+ .bar.compact::before{opacity:1}
+ .bar .sz{transition:width .2s}
+ .bar.compact .sz{width:41px}
+ .bar nav a,.bar .lang,.return-list{min-height:44px;display:flex;align-items:center;position:relative}
+ .bar nav a::after{content:"";position:absolute;bottom:.1rem;left:0;right:0;height:2px;border-radius:4px;transform:scaleX(0);background:var(--accent);transition:transform .2s}
+ .bar.compact nav a[aria-current]::after{transform:scaleX(1)}
+ .return-list{gap:.45rem;color:#ccd2df;white-space:nowrap;font-size:.96rem;margin-left:2.3rem}
+ .return-list .icon{transition:transform .2s}
+ .return-list:hover .icon{transform:translateX(-3px)}
+ .bar.paper-bar nav{gap:clamp(1.5rem,3vw,3rem)}
+ #papers,#research,.publications .entry,.story>section,#resources,#main{scroll-margin-top:var(--landing)}
+ .publications .entry:first-of-type,html[lang=en] .publications .entry:first-of-type{scroll-margin-top:calc(var(--slim) + clamp(7rem,10vw,10.5rem))}
+ #publications{scroll-margin-top:calc(var(--slim) - 12px)}
+ #resources{scroll-margin-top:calc(var(--slim) + .75rem)}
+ html{scroll-padding-top:0}
+ .work-tags{display:flex;flex-wrap:wrap;gap:.38rem .48rem;list-style:none;margin:.82rem 0 .72rem;padding:0}
+ .work-tags li{color:color-mix(in srgb,var(--hue) 84%,white);background:color-mix(in srgb,var(--hue) 8%,transparent);border:1px solid color-mix(in srgb,var(--hue) 16%,transparent);font-size:clamp(.815rem,1vw,.9rem);letter-spacing:.008em;line-height:1.4;padding:.23rem .63rem;border-radius:6px;font-weight:480}
+ .entry .authors{margin-top:.54rem;font-size:clamp(.9375rem,1.15vw,1.035rem);line-height:1.63}
+ .entry .links{margin-top:.66rem}
+ .entry .links a,.entry .links button{white-space:nowrap}
+ .entry .links .overview{color:var(--hue)}
+ .entry .links a:not(.overview),.entry .links button{color:#c5ccdf}
+ .entry .links a:hover,.entry .links button:hover{color:white}
+ .entry .links .overview:hover{color:var(--hue)}
+ .entry .meta{margin-bottom:.68rem}
+ .entry .authors .more{min-height:1.56rem}
+ .entry .authors .more[aria-expanded=true]{margin-left:.6em}
+ .entry:focus-within .paper-figure,.entry:has(h3 a:hover) .paper-figure{border-color:color-mix(in srgb,var(--hue) 45%,transparent)}
+ .entry .paper-figure:is(:hover,:focus-visible){border-color:var(--hue)}
+ .paper-figure .enlarge{transition:transform .22s}
+ .paper-figure:hover .enlarge{transform:scale(1.14)}
+ .foot a{padding-block:.46rem}
+ .bib-dialog .bib-name{color:var(--muted);font-size:.96rem;letter-spacing:0;display:inline-block;margin-left:.46rem}
+ .bib-dialog .diahead{gap:.3rem}
+ .bib-dialog .dismiss{margin-right:-.5rem;min-width:44px;min-height:44px}
+ .bib-dialog{max-height:92svh;overscroll-behavior:contain;padding:1.1rem 1.65rem 1.55rem}
+ .bib-dialog #citation{margin:.85rem 0 1.3rem;tab-size:2;line-height:1.6;user-select:text;scrollbar-color:#59637b #10131b}
+ body:has(.bib-dialog[open]){overflow:hidden}
+ .cite-actions{display:flex;align-items:center;gap:clamp(.8rem,3vw,1.6rem)}
+ .cite-actions .copy{color:var(--paper);background:var(--ink);padding:.56rem 1.1rem;min-height:44px}
+ .cite-actions .copy:hover{background:var(--accent)}
+ .download-bib{display:inline-flex;gap:.46em;color:#d6def4;align-items:center;min-height:44px;font-size:.945rem}
+ .download-bib:hover{color:var(--accent)}
+ .story h2,.entry h3,.summary{overflow-wrap:break-word}
+ #main .words{min-width:0}
+ .paper-bar .return-list:before{content:"";margin-right:1rem;border-left:1px solid #ffffff42;height:1rem}
+ .paper-bar .return-list{margin-left:1.5rem}
+}
+@media screen and (min-width:801px){
+ .publications .entry{padding-block:clamp(2rem,3.3vw,3.45rem);min-height:calc(min(26.775vw,435px) * .645 + 4.2rem)}
+ .publications .entry:last-child{margin-bottom:clamp(-3.45rem,-3.3vw,-2rem)}
+ .title-block .words h1{font-size:clamp(2.55rem,5.85vw,5.5rem)}
+}
+@media screen and (max-width:1000px){
+ .entry .links{column-gap:1.15rem}
+ .paper-bar .return-list{margin-left:1.15rem}
+ .paper-bar .return-list:before{margin-right:.65rem}
+}
+@media screen and (max-width:800px){
+ :root{--bar-space:70px;--slim:56px}
+ .publications .entry{gap:0}
+ .entry .publication-text{display:contents}
+ .entry .meta{margin:0 0 .87rem;order:1}
+ .entry h3{order:2;text-wrap:pretty}
+ .work-tags{order:3;margin:.8rem 0 .12rem}
+ .entry .authors{order:4;margin-top:.56rem}
+ .entry .paper-figure{order:5;margin:1.2rem 0 .42rem;width:min(100%,30rem)}
+ .entry .links{order:6;margin-top:.52rem;column-gap:1.5rem}
+ .bar.compact .sz{width:36px}
+ .bar.paper-bar nav{gap:clamp(1.15rem,3.2vw,1.55rem)}
+ .paper-bar .lang{margin-left:1.3rem}
+ .paper-bar .lang:before{margin-right:.55rem}
+ .story .reference .links{row-gap:.4rem}
+ .story .reference .links>*{min-height:42px}
+ .bar.paper-bar .return-list{font-size:.89rem}
+}
+@media screen and (max-width:650px){
+ .paper-bar .mark,.paper-bar .return-list::before{display:none}
+ .bar.paper-bar{width:91%}
+ .bar.paper-bar .return-list{margin:0;gap:.32rem}
+ .bar.paper-bar .lang:before{display:none}
+ .bar.paper-bar .lang{padding-inline:.1rem;gap:.38rem;justify-content:flex-end}
+ .bar.paper-bar .lang,.bar.paper-bar nav a,.bar.paper-bar .return-list{font-size:.89rem}
+ .paper-bar .lang .icon{display:none}
+ .bar.paper-bar nav{gap:clamp(.9rem,4vw,1.4rem)}
+ .bar.paper-bar nav{margin-inline:auto}
+ .bar.paper-bar .lang{margin-left:0}
+ .story .reference .links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(1.5rem,9vw,4rem);row-gap:0}
+}
+@media screen and (max-width:540px){
+ :root{--bar-space:64px;--slim:54px}
+ .entry .authors .equal{display:inline-block;margin:0 0 0 .55rem;font-size:.836rem}
+ .work-tags li{font-size:.8rem;padding:.22rem .51rem}
+ .entry .authors{font-size:.92rem}
+ .entry .links{display:grid;grid-template-columns:1fr 1fr;gap:0 .95rem}
+ .entry .links a,.entry .links button{gap:.5rem;font-size:.94rem;min-height:42px}
+ .entry .links :is(a,button){justify-self:start}
+ .entry .links a:not(.overview),.entry .links button{color:#ccd4e7}
+ .entry .paper-figure{margin-top:1rem;margin-bottom:.28rem}
+ .bar.compact .sz{width:34px}
+ .bib-dialog{width:94vw;max-width:94vw;padding:.78rem 1.05rem 1rem}
+ .bib-dialog #citation{font-size:.84rem;padding:.86rem;margin:.6rem 0 .85rem}
+ .bib-dialog .bib-name{font-size:.9rem;margin-left:.2rem}
+ .cite-actions :is(.copy,.download-bib){font-size:.9rem}
+ .cite-actions .copy{padding:.5rem .86rem}
+ .cite-actions{gap:1.2rem}
+ .foot{gap:1rem}
+ .foot a{padding:.36rem 0}
+ .bar.paper-bar nav{gap:clamp(.8rem,3.4vw,1.15rem)}
+ html[lang=en] .bar.paper-bar nav{gap:clamp(.6rem,2.8vw,.94rem)}
+}
+@media screen and (max-width:419px){
+ .bar.paper-bar .return-list span{display:none}
+ .bar.paper-bar .return-list{width:2rem}
+ .bar.paper-bar .return-list .icon{width:1.35rem;height:1.35rem}
+ .bar.paper-bar nav{gap:clamp(1.02rem,5vw,1.55rem)}
+ html[lang=en] .bar.paper-bar nav{gap:clamp(.6rem,3.7vw,1rem)}
+ .bar.paper-bar nav a{font-size:.875rem}
+ .bar.paper-bar .lang{width:2rem}
+ .entry .authors .equal{display:block;margin:.2rem 0 0}
+ .foot{gap:.82rem}
+}
+@media screen and (max-width:359px){
+ html[lang=en] .bar.paper-bar nav{gap:.685rem}
+ html[lang=en] .bar.paper-bar nav a{font-size:.806rem}
+ .bar.paper-bar .return-list,.bar.paper-bar .lang{width:1.7rem}
+ .entry .links a,.entry .links button{font-size:.875rem}
+ .entry .links{column-gap:.5rem}
+ .story .reference .links{column-gap:.9rem}
+ .story .reference .links>*{font-size:.86rem;gap:.27rem}
+ .foot{gap:.6rem;font-size:.8rem}
+}
+@media print{.work-tags{display:flex;list-style:none;gap:1.2rem;font-size:.88rem;padding:0;margin:.65rem 0}}
+
+.example.interactive{--edge:color-mix(in srgb,var(--accent) 21%,transparent);--faint:color-mix(in srgb,var(--accent) 8%,transparent);padding:clamp(1.15rem,2.4vw,2.1rem);border:1px solid var(--edge);border-radius:14px;background:linear-gradient(122deg,color-mix(in srgb,var(--accent) 6%,#0b0f18),#0d1019)}
+.practice{font-size:1rem;color:#d6dce9;line-height:1.6;scroll-margin-top:calc(var(--slim) + 2.5rem);text-wrap:pretty}
+.practice .label{font-size:.93rem;font-weight:520;line-height:1.5;color:var(--accent)}
+.practice button{display:inline-flex;justify-content:center;align-items:center;gap:.46rem;font-size:.96rem;font-weight:490;line-height:1.36;min-height:44px;color:#dce3f1;border:1px solid #ffffff2e;background:#ffffff03;border-radius:8px;padding:.6rem .86rem}
+@media (hover:hover){.practice button:not(:disabled):hover{border-color:var(--accent);color:var(--ink);background:var(--faint)}}
+.practice button:focus-visible{outline-offset:3px}
+.practice button:disabled{opacity:.34;cursor:default}
+.practice button[aria-pressed=true]:not(.solve){color:var(--accent);border-color:var(--accent);background:var(--faint)}
+.practice .icon{width:1.14em;height:1.14em;flex:none;stroke-width:1.85}
+.practice .screen-reader{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.practice .prompt-bar,.practice .response,.practice .answer-zone,.practice .stepper{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.practice .position{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
+.practice .original{color:var(--ink);font-size:clamp(1.3rem,1.85vw,1.56rem);letter-spacing:-.016em;line-height:1.45;margin-top:.48rem}
+.practice .candidate{padding:1.06rem 0 1.25rem;border-top:1px solid var(--rule);margin-top:1.35rem}
+.practice .translation{color:var(--ink);font-size:clamp(1.15rem,1.65vw,1.33rem);line-height:1.62;margin-top:.4rem}
+.practice .translation mark{background:none;color:inherit}
+.practice .annotated mark{color:#ffcca0;background:#ffc6930c;text-decoration:underline;text-decoration-color:#ffc69399;text-decoration-thickness:1px;text-underline-offset:.29em}
+.practice .gloss{font-size:.97rem;color:var(--muted);margin-top:.3rem}
+.practice .picks,.practice .step-list,.practice .directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.62rem}
+.practice .response,.practice .arguments,.practice .answer-zone{border-top:1px solid #ffffff1f;margin-top:1.3rem;padding-top:1.25rem}
+.practice .reason,.practice .verdict{display:grid;gap:.32rem}
+.practice .reason strong,.practice .verdict strong{display:flex;align-items:center;gap:.47em;font-weight:560;line-height:1.52}
+.practice .right{color:#91e3c8}
+.practice .miss{color:#ffbe94}
+.practice .picks button.right{color:#91e3c8;border-color:#91e3c899;background:#91e3c814}
+.practice .picks button.miss{color:#ffc9a1;border-color:#ffbe948c;background:#ffb7840f}
+.practice .advance,.practice .solve{flex:none;white-space:nowrap;padding-inline:1rem;color:var(--accent);background:var(--faint);border-color:var(--edge)}
+.practice .equation{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;line-height:1.37;font-size:clamp(1.35rem,1.78vw,1.62rem);color:var(--ink);white-space:nowrap;letter-spacing:.005em}
+.practice .step-list{margin-top:1rem}
+.practice .step-list button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:.8rem 1.05rem;gap:.3rem}
+.practice .step-list button[aria-pressed=true] .equation{color:var(--accent)}
+.practice .step-index{font-size:.8rem;color:#9ba7bd;font-variant-numeric:tabular-nums}
+.practice .step-list button[aria-pressed=true] .step-index{color:var(--accent)}
+.practice .step-note{font-size:.9rem;line-height:1.5}
+.practice .arguments{display:grid;gap:.82rem;line-height:1.68}
+.practice .side{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:.8rem}
+.practice .side b{font-weight:520}
+.practice .side.a b{color:#aecaff}
+.practice .side.b b{color:#ffc59e}
+.practice .verdict{margin-top:.35rem;padding:1rem 1.15rem;border-radius:8px;background:#06091070}
+.practice .directions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.practice .shelf-problem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.3rem,3vw,2.65rem);align-items:center;margin:1.75rem 0}
+.practice .book-art svg{width:100%;height:auto;max-width:300px}
+.practice .stepper{gap:.25rem;max-width:212px;margin:.65rem 0 1rem}
+.practice .stepper button{min-width:45px;padding:.45rem .65rem;gap:.15rem}
+.practice output{font-variant-numeric:tabular-nums;font-size:1.55rem;font-weight:560;color:var(--ink)}
+.practice .shelf-question{font-size:1rem;line-height:1.65;text-wrap:pretty}
+.practice .equation em{font-style:normal;color:var(--accent);font-weight:600}
+@media(max-width:990px) and (min-width:801px),(max-width:600px){
+ .practice button{font-size:.9rem;padding-inline:.62rem}
+ .practice .step-list button{padding:.8rem .72rem}
+ .practice .step-list .equation{font-size:1.24rem}
+}
+@media(max-width:540px){
+ .example.interactive{padding:1.1rem}
+ .practice{font-size:.96rem}
+ .practice .shelf-problem{grid-template-columns:1fr;gap:.85rem;margin:1.25rem 0 1rem}
+ .practice .book-art svg{width:min(85%,228px);margin:auto}
+ .practice .problem-settings{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.7rem}
+ .practice .stepper{width:10.4rem;margin:0}
+ .practice .shelf-question{grid-column:1/-1}
+ .practice .step-list{grid-template-columns:1fr;gap:.45rem}
+ .practice .step-list button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.76rem;padding:.64rem .72rem}
+ .practice .step-note{font-size:.83rem}
+ .practice .arguments{gap:.72rem}
+ .practice .side{grid-template-columns:3.7rem 1fr;gap:.5rem}
+ .practice .verdict{padding:.9rem}
+ .practice .picks,.practice .directions{gap:.42rem}
+ .practice .picks button,.practice .directions button{padding:.55rem .2rem;font-size:.885rem}
+ .practice .response,.practice .answer-zone{flex-wrap:wrap;gap:.83rem;margin-top:1rem;padding-top:1rem}
+ .practice .advance{margin-left:auto}
+ .practice .translation{min-height:3.25em}
+ .practice .candidate{margin-top:1rem;padding:1rem 0}
+ .practice .equation{font-size:1.31rem}
+ html[lang=en] .practice .directions button{font-size:.82rem}
+}
+@media(max-width:374px){
+ .example.interactive{padding:.9rem}
+ .practice .picks button{font-size:.816rem}
+ .practice .stepper{width:9.5rem}
+ .practice .step-list button{gap:.52rem}
+ .practice .step-list .equation{font-size:1.13rem}
+ .practice .answer-zone{gap:.6rem}
+ .practice .answer-zone .solve{padding:.54rem .55rem}
+ .practice .answer-zone .equation{font-size:1.17rem}
+}
+@media screen{.example.interactive .static-example{display:none}}
+@media print{.practice{display:none}.example.interactive{padding:0;border:0;background:white}}
+@media (max-width:419px){html[lang=zh-CN] .bar.paper-bar nav{gap:clamp(.85rem,4.4vw,1.36rem)}}
+
+:root{--frame:min(87%,1200px);--column:min(87%,724px)}
+body{--accent:var(--tint);--copy:#d4d8e2;--muted:#aab1c3;--hairline:#ffffff24}
+.masthead{background:radial-gradient(ellipse 78% 72% at 50% 92%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 86%)}
+.paper-bar .return-list:hover .icon{transform:none}
+@supports(animation-timeline:scroll()){
+ @keyframes reading{to{transform:scaleX(1)}}
+ .bar::after{content:"";position:absolute;bottom:0;left:calc(50% - 50vw);width:100vw;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:reading linear both;animation-timeline:scroll(root block)}
+}
+.feature-head{text-align:center}
+.words{padding:clamp(2.4rem,3.85vw,4rem) 0 clamp(2.55rem,4vw,4.05rem)}
+.dateline,.dateline time{display:flex;align-items:center;gap:.75rem;justify-content:center}
+.dateline{font-size:.97rem;line-height:1.4;font-weight:510;letter-spacing:.018em;color:var(--accent)}
+.dateline time{letter-spacing:0;font-weight:400;color:#c3c9d5}
+.dateline time:before{content:"";width:3px;height:3px;border-radius:50%;background:#9097a7}
+.words h1{margin:.23em 0 0;font-size:clamp(3.6rem,6.15vw,5.45rem);letter-spacing:-.053em;line-height:1.09;font-weight:560}
+.summary{font-size:clamp(1.17rem,1.52vw,1.4rem);line-height:1.62;color:var(--copy);max-width:39em;text-wrap:balance;margin:.83em auto 0}
+html[lang=en] .summary{max-width:34em;line-height:1.5}
+.words .links{margin:clamp(1.34rem,2.15vw,2.05rem) auto 0;justify-content:center;gap:.7rem clamp(1.25rem,2.3vw,2.2rem)}
+.words .links a{font-size:.965rem;min-height:44px;color:#e0e6f2;gap:.54rem;font-weight:460;white-space:nowrap}
+.words .links a:hover{color:var(--accent)}
+.words .links .primary{padding:.59rem 1.33rem;color:var(--paper);background:var(--ink);border-radius:2rem;font-weight:540;justify-content:center}
+.words .links .primary:hover{background:var(--accent);color:#080a10}
+.feature-art,.next-art{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:3.18;background:color-mix(in srgb,var(--accent) 11%,#0a1220)}
+.feature-art:after,.next-art:after{content:"";box-shadow:inset 0 0 0 1px #fff1;border-radius:inherit;position:absolute;inset:0;pointer-events:none}
+canvas[data-art]{width:100%;height:100%;position:absolute;inset:0}
+.story{width:var(--column);padding:clamp(3.25rem,5.45vw,5.35rem) 0 clamp(4.8rem,7vw,7.6rem)}
+.story>section,.reference{margin-top:clamp(3.1rem,5.2vw,5rem)}
+.story h2{font-size:clamp(1.75rem,2.5vw,2.22rem);letter-spacing:-.027em;line-height:1.3;font-weight:550;margin-bottom:.67em;text-wrap:pretty}
+.story h3{font-size:clamp(1.24rem,1.67vw,1.48rem);letter-spacing:-.015em;line-height:1.42;font-weight:540;text-wrap:pretty}
+.story section>h3{margin:1.6em 0 .46em}
+.story section>h2+h3{margin-top:1.15em}
+.story :where(.opening,section) p{color:var(--copy);font-size:1.165rem;line-height:1.91;text-wrap:pretty}
+html[lang=en] .story :where(.opening,section) p{line-height:1.73}
+.story .opening p:first-child{font-size:clamp(1.31rem,1.74vw,1.545rem);line-height:1.72;color:var(--ink);letter-spacing:-.008em}
+html[lang=en] .story .opening p:first-child{line-height:1.58}
+.story p+p{margin-top:1.1em}
+.story figure{margin:1.85rem 0 0}
+.story figcaption{font-size:.91rem;color:var(--muted);margin-top:.8rem;line-height:1.55}
+.source-link,.zoom-label,.figure-source{font-size:.916rem;white-space:nowrap;color:var(--accent);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:color-mix(in srgb,var(--accent) 48%,transparent);text-decoration-thickness:1px}
+.source-link:hover,.zoom-label:hover,.figure-source:hover{color:white;text-decoration-color:currentColor}
+.story #cover{width:min(87vw,960px);max-width:none;position:relative;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:clamp(1.9rem,4vw,4rem);margin:clamp(2.5rem,3.5vw,3.5rem) 0 0;align-items:center;justify-self:auto}
+.story #cover figcaption{text-align:left;margin-top:0}
+#cover figcaption h3{color:var(--ink);font-weight:530}
+.story #cover p,html[lang=en] .story #cover p{font-size:1.035rem;color:#c4cbda;line-height:1.74;margin:.86em 0 .79em}
+#cover .zoom-label{display:block;min-height:44px;font-size:1rem;text-align:left}
+#cover .figure-source{font-size:.91rem;display:inline-block;margin-top:.6em;color:var(--muted);text-decoration-color:#ffffff47}
+#cover .figure-source:hover{color:white}
+.plot{background:#10131c;border:1px solid var(--hairline);border-radius:14px;padding:clamp(1.25rem,2.55vw,2.15rem)}
+.plot h3{letter-spacing:-.006em;font-size:1.16rem;font-weight:510}
+.chart-controls,.chart-controls label,.options,.options button{display:flex;align-items:center}
+.chart-controls{flex-wrap:wrap;gap:.83rem 1.3rem;justify-content:space-between;margin-bottom:1.65rem}
+.chart-controls label{color:#d6dce8;gap:.65rem;font-size:.96rem}
+#solver{border:1px solid #ffffff35;appearance:none;-webkit-appearance:none;background:#151926 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23d9deeb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .77rem center/1rem;border-radius:8px;font-size:1rem;min-height:44px;padding:0 2.3rem 0 .82rem;cursor:pointer}
+#solver:hover{border-color:var(--accent)}
+@media(forced-colors:active){#solver{appearance:auto;padding:.3rem}}
+.options{background:#080a11;padding:.21rem;border:1px solid #ffffff19;border-radius:10px;gap:.2rem}
+.options button{justify-content:center;min-height:40px;font-size:.93rem;line-height:1.25;border-radius:6px;font-weight:480;padding:.44rem .95rem;color:#c5cbd9}
+.options button:hover{color:white;background:#ffffff0d}
+.options button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,#10131d);color:var(--accent)}
+.chart-frame dl{display:grid;gap:1.18rem;margin:1.65rem 0 1.6rem;color:#d9dfea;font-size:.977rem}
+.chart-frame dl>div{display:grid;grid-template-columns:12em 1fr;gap:.86em;line-height:1.5;align-items:center}
+.chart-frame dd{display:flex;align-items:center;gap:.85em}
+.track{display:block;background:#ffffff0e;flex:1;height:.84rem;border-radius:3px}
+.track i{display:block;border-radius:inherit;background:color-mix(in srgb,var(--accent) 49%,#242838);height:100%}
+.chart-frame b{font-size:1.016rem;font-weight:510;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+.peak b,.chart-note strong{color:var(--accent);font-weight:550}
+.peak .track i{background:var(--accent)}
+.chart-note{border-top:1px solid var(--hairline);padding-top:1.1rem;line-height:1.68;color:#c8cfdd;font-size:1rem;text-wrap:pretty}
+.reference{border-top:1px solid var(--hairline);padding-top:clamp(2.65rem,4vw,3.6rem)}
+.reference h3{font-weight:490;line-height:1.43;letter-spacing:-.012em}
+.reference .equal{display:block;margin:.55rem 0 0}
+.reference .authors{font-size:1.02rem;line-height:1.8}
+.reference .links{margin-top:1.28rem}
+.reference .links>*{font-size:.966rem;min-height:44px;white-space:nowrap}
+.endnote,.next{display:flex;justify-content:space-between;align-items:center;gap:1.5rem}
+.endnote{color:#c4ccdc;padding:clamp(2.1rem,4.6vw,4.3rem) 0}
+.endnote>a{padding:.45rem 0}
+.next-art{width:clamp(9rem,19vw,16.25rem);aspect-ratio:2.16;border-radius:7px}
+.next-heading{font-size:.96rem}
+.next-heading strong{display:block;font-size:clamp(1.5rem,2.3vw,2.25rem);line-height:1.3;letter-spacing:-.033em;color:var(--ink);font-weight:510;margin-top:.2em}
+.next:hover strong{color:var(--accent)}
+.next canvas{transition:transform .3s}
+.next:hover canvas{transform:scale(1.04)}
+
+@media(max-width:860px){
+ :root{--frame:89%;--column:min(88%,700px)}
+ .feature-art{aspect-ratio:2.5}
+ .story #cover{width:100%;grid-template-columns:1fr;margin-top:2.1rem;gap:1.35rem;left:auto;transform:none}
+ .story #cover .paper-figure{max-width:34rem;margin:0 auto}
+ .story #cover figcaption{max-width:34rem;margin:0 auto}
+ #cover .zoom-label{display:inline-block;margin-right:1.4rem}
+ #cover .figure-source{margin-top:0}
+ .story #cover p{margin:.52em 0 .45em}
+}
+@media(max-width:650px){
+ :root{--frame:91%;--column:min(88%,39rem)}
+ .words h1{font-size:clamp(2.45rem,11.6vw,3.66rem);margin-top:.32em}
+ .summary,html[lang=en] .summary{font-size:1.095rem;max-width:26em;line-height:1.58}
+ .dateline{font-size:.92rem}
+ .feature-art{aspect-ratio:1.95;border-radius:9px}
+ .words .links a{font-size:.92rem;gap:.38rem}
+ .words .links{gap:.6rem 1.1rem}
+ .words .links .primary{padding:.58rem 1rem}
+ .story :where(.opening,section) p{font-size:1.075rem;line-height:1.84}
+ .story .opening p:first-child{font-size:1.235rem}
+ .story h2{font-size:1.65rem}
+ .story h3{font-size:1.23rem}
+ .story .plot h3{font-size:1.08rem}
+ .story #cover p,html[lang=en] .story #cover p{font-size:1rem}
+ .chart-frame dl{gap:1rem;margin:1.25rem 0}
+ .chart-frame dl>div{display:block}
+ .chart-frame dd{gap:.85rem}
+ .track{height:.68rem}
+ .chart-frame b{font-size:.96rem}
+ .chart-controls{margin-bottom:1.25rem}
+ .chart-controls label{width:100%;justify-content:space-between}
+ .chart-controls .options{width:100%}
+ .options button{font-size:.89rem;flex:auto;padding:.48rem .45rem}
+ .chart-note{font-size:.955rem}
+ .endnote{flex-direction:column-reverse;align-items:flex-start;gap:1.25rem}
+ .next{width:100%;justify-content:flex-start;gap:1.23rem}
+ .next-art{width:38%;aspect-ratio:1.65}
+ .next-heading strong{font-size:clamp(1.22rem,5.9vw,1.68rem)}
+ .cases{grid-template-columns:auto}
+}
+@media(max-width:470px){
+ .words{padding:2.35rem 0}
+ .feature-art{aspect-ratio:1.57}
+ .words .links{column-gap:1rem}
+ .words .links .primary{padding:.5rem .89rem}
+ .words .links .primary .icon{display:none}
+ .story{padding-top:2.55rem}
+ .story figure{margin-top:1.42rem}
+ .plot{padding:1rem}
+}
+@media(max-width:380px){
+ .words .links{gap:.7rem}
+ .words .links a{font-size:.89rem}
+ .words .links .primary{padding:.45rem .76rem}
+ .words .links a:last-child .icon{display:none}
+ .words .summary,html[lang=en] .words .summary{font-size:1.03rem}
+ .options button{padding-inline:.28rem}
+ .bar.paper-bar nav{gap:.9rem}
+}
+@media print{
+ .bar,footer,.links,.zoom-label,.chart-controls,.skip,.toast,.feature-art{display:none}
+ :root,body{--ink:#111;--muted:#333;--accent:#222;--paper:white;--copy:#161616;--hairline:#999;--column:100%}
+ .story{padding:1rem 0}
+ .story>section,.reference{margin-top:1.9rem}
+ .plot,.story #cover{break-inside:avoid}
+ .plot{background:#111;print-color-adjust:exact;--accent:var(--tint);color:white}
+ .story #cover{display:block;width:100%}
+ .story #cover p,.dateline time,.words .summary,.authors strong{color:#222}
+ .paper-figure{max-width:27rem}
+ .story .opening p:first-child,.story :where(.opening,section) p{font-size:12pt;line-height:1.54}
+}
+</style>
+</head>
+<body id="top" style="--tint:#e6b4ff" data-paper="debate4math" data-zh="Debate4MATH · 这一步推理，真的成立吗？ | Shaowei Zhang" data-en="Debate4MATH · Does this step actually follow? | Shaowei Zhang">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="scholar" viewBox="0 0 24 24">
+   <path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M5.5 11v5.6c3.9 3.1 9.3 3.1 13 0V11m3.5-2v7"/>
+ </symbol>
+ <symbol id="mail" viewBox="0 0 24 24">
+  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.4 8.5-6.4"/>
+ </symbol>
+ <symbol id="paper" viewBox="0 0 24 24">
+  <path d="M5 2.5h9l5 5v14H5zM14 3v5h4M8.5 12h7m-7 4h5"/>
+ </symbol>
+ <symbol id="dataset" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="5.5" rx="8" ry="3.25"/><path d="M4 5.5v13c0 4.33 16 4.33 16 0v-13M4 12c0 4.33 16 4.33 16 0"/>
+ </symbol>
+ <symbol id="copy" viewBox="0 0 24 24">
+  <rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15.7 5V4.5c0-1-.6-1.7-1.7-1.7H5a2 2 0 0 0-2 2v9c0 1 .8 2 2 2h.3"/>
+ </symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9.75"/><ellipse cx="12" cy="12" rx="4.3" ry="9.75"/><path d="M2.5 12h19"/>
+ </symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+ <symbol id="quote" viewBox="0 0 24 24"><path d="M9.8 5C6 5 3 8 3 13v5h6.8v-7H6c0-2 2-3 3.8-3.2zm11 0c-3.8 0-6.8 3-6.8 8v5h6.8v-7H17c0-2 2-3 3.8-3.2z"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4.5V19c4-.6 7-.6 10 1 3-1.6 6-1.6 10-1V4.5C18 4 15 4 12 6zm0 0v14"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18M11 4l-8 8 8 8"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="lang-zh">跳至正文</span><span class="lang-en">Skip to content</span></a>
+<header class="bar wrap paper-bar">
+  <a href="../index.html#top" class="mark" aria-label="Shaowei Zhang"><svg class="sz" viewBox="0 0 60 36" fill="currentColor" aria-hidden="true">
+     <path d="M8 2H31L26 9H12L9 14H23L27 18L17 34H0L5 27H13L17 21H4L0 16Z"/>
+     <path d="M35 2H60L55 10L34 27H51L46 34H21L26 26L47 9H30Z" fill="var(--accent)"/>
+    </svg></a>
+  <a class="return-list" href="../index.html#papers" data-zh-label="返回精选论文" data-en-label="Back to selected papers"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span class="lang-zh">论文列表</span><span class="lang-en">Papers</span></a>
+  <nav><a href="#example"><span class="lang-zh">互动示例</span><span class="lang-en">Try it</span></a><a href="#method"><span class="lang-zh">方法</span><span class="lang-en">Method</span></a><a href="#results"><span class="lang-zh">结果</span><span class="lang-en">Results</span></a><a href="#resources"><span class="lang-zh">引用</span><span class="lang-en">Cite</span></a></nav>
+  <button type="button" class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+</header>
+<main>
+<article>
+<div class="masthead">
+<div id="main" class="feature-head wrap">
+ <div class="words">
+  <div class="dateline">ACL Findings <time datetime="2025-07"><span class="lang-zh">2025 年 7 月</span><span class="lang-en">July 2025</span></time></div>
+  <h1>Debate4MATH</h1>
+  <p class="summary"><span class="lang-zh">让两个智能体逐步辩论，把数学推理中的分歧转化为训练反馈。</span><span class="lang-en">We use debates over each step of a math solution to train a reward model.</span></p>
+  <div class="links">
+   <a class="primary" href="https://aclanthology.org/2025.findings-acl.862/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span class="lang-zh">论文原文</span><span class="lang-en">Read paper</span></a>
+   <a href="https://aclanthology.org/2025.findings-acl.862.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+   <a href="https://github.com/tjunlp-lab/Debate4Math" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span class="lang-zh">代码与数据</span><span class="lang-en">Code & data</span></a>
+  </div>
+ </div>
+ <div class="feature-art"><canvas data-art="debate4math" aria-hidden="true" width="1440" height="440"></canvas></div>
+</div>
+</div>
+<div class="story wrap">
+ <div class="opening"><p><span class="lang-zh">把答案代回方程，就能验证它是不是一个解。可要知道有没有别的解在中途消失，还得回头看每一步是怎么推出来的。</span><span class="lang-en">Substitution can confirm that an answer solves an equation. To tell whether another solution disappeared along the way, we have to trace the steps that led there.</span></p>
+<p><span class="lang-zh">我们让两个智能体一次只讨论一步推导，再用辩论记录训练验证器。用它检查 Qwen2-7B 的解题过程时，模型在 MATH-500 上的准确率从 42.9% 提高到 45.5%。</span><span class="lang-en">We trained a verifier on debates about individual reasoning steps. With Qwen2-7B as the solver, using our step-level verifier raised accuracy on MATH-500 from 42.9% to 45.5%.</span></p></div>
+ <section id="example">
+  <h2><span class="lang-zh">一个消失的解</span><span class="lang-en">A missing solution</span></h2>
+  <div>
+   <p><span class="lang-zh">求出 x² = 3x 的所有实数解。下面的推导得出了 x = 3，代回原式也成立。它有没有漏掉其他解？</span><span class="lang-en">Find all real solutions to x² = 3x. The steps below give x = 3, which satisfies the equation. Did we miss a solution?</span></p>
+   <figure>
+    <div class="example math">
+     <div class="static-example">
+     <div class="label"><span class="lang-zh">求解方程</span><span class="lang-en">Solve the equation</span></div>
+     <div class="phrase"><span class="lang-zh">x² = 3x</span><span class="lang-en">x² = 3x</span></div>
+     <div class="cases"><div><div class="label"><span class="lang-zh">看似成立的约分</span><span class="lang-en">An apparent shortcut</span></div><div class="phrase"><span class="lang-zh">x² ÷ x = 3x ÷ x</span><span class="lang-en">x² ÷ x = 3x ÷ x</span></div><p><span class="lang-zh">约分得到 x = 3。代回原式，两边都等于 9。</span><span class="lang-en">Cancelling gives x = 3. Substituting it back gives 9 on both sides.</span></p></div>
+<div><div class="label"><span class="lang-zh">被忽略的条件</span><span class="lang-en">The missing condition</span></div><div class="phrase"><span class="lang-zh">x(x − 3) = 0</span><span class="lang-en">x(x − 3) = 0</span></div><p><span class="lang-zh">除以 x 要先保证 x ≠ 0。把原式因式分解，就能看到另一个解 <em>x = 0</em>。</span><span class="lang-en">Division assumes x ≠ 0. Factoring the original equation reveals the other solution, <em>x = 0</em>.</span></p></div></div>
+     </div>
+    </div>
+    <figcaption><span class="lang-zh">题目、辩论和判定均为自拟示例。</span><span class="lang-en">Illustrative example with scripted arguments and verdicts.</span></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="method">
+  <h2><span class="lang-zh">把一次辩论变成一个奖励信号</span><span class="lang-en">Turning arguments into a reward signal</span></h2>
+  <h3><span class="lang-zh">一次只讨论一步</span><span class="lang-en">One step at a time</span></h3><p><span class="lang-zh">两个智能体看到相同的题目、已有推导和当前步骤。一个为当前步骤辩护，另一个尝试找出反例或遗漏的条件。第三个智能体读完双方的论据，判断这一步能否成立，并给出置信度。</span><span class="lang-en">Two agents see the problem, the preceding work and one proposed step. One defends the step. The other looks for a counterexample or a missing assumption. A third agent weighs the arguments and returns a decision with a confidence score.</span></p>
+<h3><span class="lang-zh">从标注到训练</span><span class="lang-en">From annotation to training</span></h3><p><span class="lang-zh">我们用这套辩论流程 FMAD 标注了 14,946 道题中的 46,290 个推理步骤，得到 MMATH-Data。随后，我们用这些记录训练多智能体奖励模型 MRM，让它能为新的解题过程逐步评分。</span><span class="lang-en">We used this debate procedure, FMAD, to annotate 46,290 steps across 14,946 problems. These records form MMATH-Data. We then trained a multi-agent reward model, MRM, to evaluate steps in new solutions.</span></p>
+<figure id="cover">
+   <button type="button" class="paper-figure" data-figure="debate4math" data-zh-label="放大查看Debate4MATH · 从逐步辩论到模型训练" data-en-label="Enlarge Debate4MATH · From debate to model training" aria-haspopup="dialog"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · 从逐步辩论到模型训练</title><desc>两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="17" fill="#f4f6ff" font-weight="600">MRM · 逐步辩论</text><rect x="18" y="57" width="113" height="48" rx="11" fill="#a3c5ff10" stroke="#a3c5ff8c" stroke-width="1"/><rect x="18" y="151" width="113" height="48" rx="11" fill="#ffc59410" stroke="#ffc5948c" stroke-width="1"/><g transform="translate(40 81) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(40 175) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="89" y="86" text-anchor="middle" font-size="16" fill="#a3c5ff" font-weight="570">辩手 A</text><text x="89" y="180" text-anchor="middle" font-size="16" fill="#ffc594" font-weight="570">辩手 B</text><path d="M74 113V143M70 118L74 113 78 118M70 138L74 143 78 138" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M131 81H142 Q153 81 153 92V164Q153 175 142 175H131" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M153 128H174" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M169 124l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="179" y="83" width="74" height="90" rx="13" fill="#e2b7ff0e" stroke="#e2b7ff80" stroke-width="1"/><g transform="translate(216 114) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="216" y="155" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="600">评判</text><path d="M253 128H276" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M271 124l5 4-5 4" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="311" cy="113" r="20" fill="#e2b7ff20"/><text x="311" y="120" text-anchor="middle" font-size="21" fill="#e2b7ff" font-weight="650">R</text><text x="311" y="154" text-anchor="middle" font-size="15" fill="#f4f6ff" font-weight="520">逐步奖励</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · From debate to model training</title><desc>Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward. 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="16" fill="#f4f6ff" font-weight="600">MRM · Step-level debate</text><rect x="18" y="57" width="113" height="48" rx="11" fill="#a3c5ff10" stroke="#a3c5ff8c" stroke-width="1"/><rect x="18" y="151" width="113" height="48" rx="11" fill="#ffc59410" stroke="#ffc5948c" stroke-width="1"/><g transform="translate(40 81) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(40 175) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="89" y="86" text-anchor="middle" font-size="16" fill="#a3c5ff" font-weight="570">Agent A</text><text x="89" y="180" text-anchor="middle" font-size="16" fill="#ffc594" font-weight="570">Agent B</text><path d="M74 113V143M70 118L74 113 78 118M70 138L74 143 78 138" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M131 81H142 Q153 81 153 92V164Q153 175 142 175H131" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M153 128H174" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M169 124l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="179" y="83" width="74" height="90" rx="13" fill="#e2b7ff0e" stroke="#e2b7ff80" stroke-width="1"/><g transform="translate(216 114) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="216" y="155" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="600">Judge</text><path d="M253 128H276" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M271 124l5 4-5 4" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="311" cy="113" r="20" fill="#e2b7ff20"/><text x="311" y="120" text-anchor="middle" font-size="21" fill="#e2b7ff" font-weight="650">R</text><text x="311" y="154" text-anchor="middle" font-size="15" fill="#f4f6ff" font-weight="520">Reward</text></svg></span><svg class="enlarge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15.4 15.4L21 21M10 7v6M7 10h6"/></svg></button>
+   <figcaption>
+    <h3><span class="lang-zh">同一个评分，两种用法</span><span class="lang-en">Two uses for the same score</span></h3>
+    <p><span class="lang-zh">推理时，MRM 可以帮模型选出更可靠的解答。训练时，也可以把它的评分交给强化学习算法 PPO，更新解题模型。</span><span class="lang-en">At inference time, MRM helps select a solution. During training, its scores guide updates to the solver through proximal policy optimization (PPO).</span></p>
+    <button type="button" class="zoom-label" data-figure="debate4math" aria-haspopup="dialog"><span class="lang-zh">展开完整训练流程</span><span class="lang-en">View the training pipeline</span></button>
+    <a class="figure-source" target="_blank" rel="noopener" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=4"><span class="lang-zh">据原文图 2 重绘</span><span class="lang-en">Adapted from Figure 2</span></a>
+   </figcaption>
+  </figure>
+ </section>
+ <section id="results">
+  <h2><span class="lang-zh">逐步检查有用吗？</span><span class="lang-en">Does checking each step help?</span></h2>
+  <p><span class="lang-zh">选定一个解题模型和测试集，比较不使用验证器、常规辩论（MAD）和逐步辩论（MRM）三种设置下的准确率。</span><span class="lang-en">Choose a solver and a dataset. Compare its accuracy without a verifier, with standard debate (MAD) and with step-level debate (MRM).</span></p>
+  <figure class="results-figure">
+   <div class="plot">
+  <div class="chart-controls" hidden><label><span class="lang-zh">解题模型</span><span class="lang-en">Solver</span><select id="solver"><option>Qwen2-7B</option><option>Llama 3 8B</option><option>Mistral 7B</option><option>Llama 2 7B</option></select></label><div class="options" role="group" data-zh-label="测试集" data-en-label="Dataset"><button type="button" aria-pressed="true"><span class="lang-zh">MATH-500</span><span class="lang-en">MATH-500</span></button><button type="button" aria-pressed="false"><span class="lang-zh">GSM8K</span><span class="lang-en">GSM8K</span></button></div></div>
+  <div class="frames" aria-live="polite" aria-atomic="true"><div class="chart-frame"><h3><span class="lang-zh">Qwen2-7B 在 MATH-500 上的准确率</span><span class="lang-en">Qwen2-7B accuracy on MATH-500</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:42.900%"></i></span><b>42.9%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:44.900%"></i></span><b>44.9%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:45.500%"></i></span><b>45.5%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>2.6 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>2.6 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Qwen2-7B 在 GSM8K 上的准确率</span><span class="lang-en">Qwen2-7B accuracy on GSM8K</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:78.400%"></i></span><b>78.4%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:79.400%"></i></span><b>79.4%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:79.900%"></i></span><b>79.9%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>1.5 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>1.5 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Llama 3 8B 在 MATH-500 上的准确率</span><span class="lang-en">Llama 3 8B accuracy on MATH-500</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:24.000%"></i></span><b>24.0%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:24.900%"></i></span><b>24.9%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:25.800%"></i></span><b>25.8%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>1.8 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>1.8 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Llama 3 8B 在 GSM8K 上的准确率</span><span class="lang-en">Llama 3 8B accuracy on GSM8K</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:78.800%"></i></span><b>78.8%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:80.000%"></i></span><b>80.0%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:81.200%"></i></span><b>81.2%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>2.4 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>2.4 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Mistral 7B 在 MATH-500 上的准确率</span><span class="lang-en">Mistral 7B accuracy on MATH-500</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:10.200%"></i></span><b>10.2%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:13.000%"></i></span><b>13.0%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:14.600%"></i></span><b>14.6%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>4.4 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>4.4 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Mistral 7B 在 GSM8K 上的准确率</span><span class="lang-en">Mistral 7B accuracy on GSM8K</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:50.600%"></i></span><b>50.6%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:52.500%"></i></span><b>52.5%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:53.000%"></i></span><b>53.0%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>2.4 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>2.4 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Llama 2 7B 在 MATH-500 上的准确率</span><span class="lang-en">Llama 2 7B accuracy on MATH-500</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:2.500%"></i></span><b>2.5%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:3.400%"></i></span><b>3.4%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:3.900%"></i></span><b>3.9%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>1.4 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>1.4 percentage points</strong> compared with the same solver without a verifier.</span></div></div>
+<div class="chart-frame" hidden><h3><span class="lang-zh">Llama 2 7B 在 GSM8K 上的准确率</span><span class="lang-en">Llama 2 7B accuracy on GSM8K</span></h3><dl><div class="series"><dt><span class="lang-zh">无验证器</span><span class="lang-en">No verifier</span></dt><dd><span class="track" aria-hidden="true"><i style="width:14.600%"></i></span><b>14.6%</b></dd></div><div class="series"><dt><span class="lang-zh">常规辩论 MAD</span><span class="lang-en">Standard debate (MAD)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:15.100%"></i></span><b>15.1%</b></dd></div><div class="peak"><dt><span class="lang-zh">逐步辩论 MRM</span><span class="lang-en">Step-level debate (MRM)</span></dt><dd><span class="track" aria-hidden="true"><i style="width:16.400%"></i></span><b>16.4%</b></dd></div></dl><div class="chart-note"><span class="lang-zh">与无验证器相比，逐步辩论验证器 MRM 让准确率提高了 <strong>1.8 个百分点</strong>。</span><span class="lang-en">With MRM, accuracy rose by <strong>1.8 percentage points</strong> compared with the same solver without a verifier.</span></div></div></div>
+ </div>
+   <figcaption><span class="lang-zh">数据来源</span><span class="lang-en">Source</span> · <a class="source-link" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=6" target="_blank" rel="noopener"><span class="lang-zh">论文表 2</span><span class="lang-en">Paper, Table 2</span></a></figcaption>
+  </figure>
+
+  <h3><span class="lang-zh">验证和训练要分开看</span><span class="lang-en">Verification and training</span></h3>
+  <p><span class="lang-zh">上面的比较只改变验证方式。在另一组实验中，我们用 MRM 的反馈训练解题模型。基于 Llama 3 8B Instruct 的 MMATH-LLM 在 GSM8K 上达到 83.4%，在 MATH-500 上达到 45.1%。</span><span class="lang-en">The comparison above changes the verifier. In a separate experiment, we used MRM to train the solver itself. Built on Llama 3 8B Instruct, MMATH-LLM reached 83.4% accuracy on GSM8K and 45.1% on MATH-500.</span> <a class="source-link" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=6" target="_blank" rel="noopener"><span class="lang-zh">论文表 3</span><span class="lang-en">Paper, Table 3</span></a></p>
+  <p><span class="lang-zh">逐步辩论需要多轮生成，每多检查一步都会消耗更多词元。几何题还暴露出另一个难点，单靠文字描述，模型很难还原图中的空间关系。</span><span class="lang-en">Every round of debate costs additional tokens. Geometry also exposed a different difficulty. Models struggled to recover spatial relationships from text alone.</span> <a class="source-link" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=9" target="_blank" rel="noopener"><span class="lang-zh">论文局限性</span><span class="lang-en">Paper, Limitations</span></a></p>
+ </section>
+ <div id="resources" class="reference">
+  <h2><span class="lang-zh">论文与资源</span><span class="lang-en">Paper and resources</span></h2>
+  <div>
+   <h3 lang="en"><a class="" href="https://aclanthology.org/2025.findings-acl.862/" target="_blank" rel="noopener">Debate4MATH: Multi-Agent Debate for Fine-Grained Reasoning in Math</a></h3>
+   <p class="authors"><strong>Shaowei Zhang</strong>, Deyi Xiong</p>
+   <div class="links">
+    <a class="" href="https://aclanthology.org/2025.findings-acl.862/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>ACL Anthology</a>
+    <a href="https://aclanthology.org/2025.findings-acl.862.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+    <a href="https://github.com/tjunlp-lab/Debate4Math" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span class="lang-zh">代码与数据</span><span class="lang-en">Code & data</span></a>
+    <button class="bib" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+   </div>
+   <pre hidden class="cite">@inproceedings{zhang-xiong-2025-debate4math,
+  title = {{Debate4MATH}: Multi-Agent Debate for Fine-Grained Reasoning in Math},
+  author = {Zhang, Shaowei and Xiong, Deyi},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  year = {2025},
+  pages = {16810--16824},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2025.findings-acl.862},
+  url = {https://aclanthology.org/2025.findings-acl.862/}
+}</pre>
+  </div>
+ </div>
+</div>
+</article>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="endnote">
+   <a href="../index.html#debate4math"><span class="lang-zh">返回论文列表</span><span class="lang-en">All papers</span></a>
+   <a class="next" href="backmath.html">
+    <div class="next-art"><canvas data-art="backmath" aria-hidden="true" width="1440" height="440"></canvas></div>
+    <div class="next-heading"><span class="lang-zh">下一篇</span><span class="lang-en">Next paper</span><strong>BackMATH</strong></div>
+   </a>
+  </div>
+  <div class="foot"><span>© Shaowei Zhang</span>
+   <a href="../index.html#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a><a href="#top"><span class="lang-zh">回到顶部</span><span class="lang-en">Back to top</span></a>
+  </div>
+ </div>
+</footer>
+<dialog aria-labelledby="bib-title" class="bib-dialog">
+ <div class="diahead"><h3 id="bib-title">BibTeX <span class="bib-name"></span></h3>
+  <button type="button" class="dismiss" data-zh-label="关闭" data-en-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <pre id="citation" tabindex="0"></pre>
+ <div class="cite-actions">
+ <button type="button" class="copy button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="lang-zh">复制引用</span><span class="lang-en">Copy citation</span></button>
+ <a class="download-bib" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span class="lang-zh">下载 .bib</span><span class="lang-en">Save .bib</span></a>
+ </div>
+</dialog>
+<div role="status" class="toast"></div>
+<dialog id="figzoom" aria-labelledby="fig-head">
+ <div class="diahead"><h3 id="fig-head"></h3><form method="dialog"><button type="submit" class="dismiss" data-zh-label="关闭图表" data-en-label="Close figure"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.75"/></svg></button></form></div>
+ <figure data-large="debate4math" data-title-zh="从逐步辩论到模型训练" data-title-en="From debate to model training" hidden>
+ <div class="figure-zoomed"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · 从逐步辩论到模型训练</title><desc>两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">FMAD  ·  标注推理步骤</text><rect x="22" y="70" width="115" height="74" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="79.5" y="113.365" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">推理步骤</text><path d="M137 107H162" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M157 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(193 78) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(193 136) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="262" y="84" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="500">辩手 A</text><text x="262" y="142" text-anchor="middle" font-size="18" fill="#ffc594" font-weight="500">辩手 B</text><path d="M242 97V118M238 102L242 97 246 102M238 113L242 118 246 113" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M304 78H313Q325 78 325 90V124Q325 136 313 136H304" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M325 107H356" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M351 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="361" y="65" width="157" height="84" rx="12" fill="#e2b7ff0e" stroke="#e2b7ff88" stroke-width="1"/><g transform="translate(440 94) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="440" y="132" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="540">评判与标注</text><path d="M440 149V170Q440 180 430 180H269V201" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 196l4 5 4-5" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="95" y="207" width="350" height="48" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="270" y="237.03" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="600">MMATH-Data  ·  46,290 个步骤</text><path d="M269 255V276" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 271l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="302" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">MRM  ·  训练多智能体奖励模型</text><rect x="22" y="323" width="496" height="101" rx="14" fill="#e2b7ff08" stroke="#e2b7ff47" stroke-width="1"/><g transform="translate(66 375) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#e2b7ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#e2b7ff"/><circle cx="-15" cy="10" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="-16" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="0" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="16" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="-9" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="9" r="3.1" fill="#e2b7ff"/></g><text x="164" y="371" text-anchor="middle" font-size="17" fill="#f4f6ff" font-weight="500">辩手 A / B</text><text x="164" y="395" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">辩论记录</text><path d="M100 375H113" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M108 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M217 375H246" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M241 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(285 365) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="285" y="405" text-anchor="middle" font-size="17" fill="#e2b7ff" font-weight="500">评判</text><path d="M318 375H357" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M352 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="434" y="371" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="620">逐步奖励</text><text x="434" y="397" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">置信度</text><path d="M269 425V446" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 441l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="476" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">PPO  ·  更新解题模型</text><rect x="22" y="503" width="136" height="60" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="90" y="539.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">基础模型</text><path d="M158 533H192" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M187 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="198" y="503" width="118" height="60" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="257" y="539.7" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="600">PPO</text><path d="M316 533H346" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M341 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="352" y="503" width="166" height="60" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="435" y="539.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">MMATH-LLM</text><path d="M435 563V592Q435 602 425 602H266Q257 602 257 593V570" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M253 575L257 570 261 575" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="292" y="582" width="115" height="35" rx="6" fill="#131521" stroke="none" stroke-width="1"/><text x="349" y="606" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="520">MRM 评分</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · From debate to model training</title><desc>Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward. 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">FMAD  ·  Annotate each step</text><rect x="22" y="70" width="115" height="74" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="79.5" y="113.365" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">Step</text><path d="M137 107H162" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M157 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(193 78) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(193 136) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="262" y="84" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="500">Agent A</text><text x="262" y="142" text-anchor="middle" font-size="18" fill="#ffc594" font-weight="500">Agent B</text><path d="M242 97V118M238 102L242 97 246 102M238 113L242 118 246 113" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M304 78H313Q325 78 325 90V124Q325 136 313 136H304" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M325 107H356" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M351 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="361" y="65" width="157" height="84" rx="12" fill="#e2b7ff0e" stroke="#e2b7ff88" stroke-width="1"/><g transform="translate(440 94) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="440" y="132" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="540">Judge &amp; label</text><path d="M440 149V170Q440 180 430 180H269V201" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 196l4 5 4-5" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="95" y="207" width="350" height="48" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="270" y="237.03" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="600">MMATH-Data  ·  46,290 steps</text><path d="M269 255V276" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 271l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="302" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">MRM  ·  Train the reward model</text><rect x="22" y="323" width="496" height="101" rx="14" fill="#e2b7ff08" stroke="#e2b7ff47" stroke-width="1"/><g transform="translate(66 375) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#e2b7ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#e2b7ff"/><circle cx="-15" cy="10" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="-16" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="0" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="16" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="-9" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="9" r="3.1" fill="#e2b7ff"/></g><text x="164" y="371" text-anchor="middle" font-size="17" fill="#f4f6ff" font-weight="500">Agents A/B</text><text x="164" y="395" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Debate log</text><path d="M100 375H113" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M108 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M217 375H246" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M241 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(285 365) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="285" y="405" text-anchor="middle" font-size="17" fill="#e2b7ff" font-weight="500">Judge</text><path d="M318 375H357" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M352 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="434" y="371" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="620">Step reward</text><text x="434" y="397" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Confidence</text><path d="M269 425V446" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 441l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="476" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">PPO  ·  Update the math model</text><rect x="22" y="503" width="136" height="60" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="90" y="539.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Base model</text><path d="M158 533H192" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M187 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="198" y="503" width="118" height="60" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="257" y="539.7" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="600">PPO</text><path d="M316 533H346" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M341 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="352" y="503" width="166" height="60" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="435" y="539.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">MMATH-LLM</text><path d="M435 563V592Q435 602 425 602H266Q257 602 257 593V570" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M253 575L257 570 261 575" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="292" y="582" width="115" height="35" rx="6" fill="#131521" stroke="none" stroke-width="1"/><text x="349" y="606" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="520">MRM score</text></svg></span></div>
+ <figcaption><span class="lang-zh">两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。</span><span class="lang-en">Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward.</span><div class="figure-original">Debate4MATH · <a class="figure-source" target="_blank" rel="noopener" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=4"><span class="lang-zh">据原文图 2 重绘</span><span class="lang-en">Adapted from Figure 2</span></a></div></figcaption>
+ </figure>
+ </dialog>
+<script>(()=>{
+ const $ = sel => document.querySelector(sel);
+ const $$ = sel => Array.from(document.querySelectorAll(sel));
+ const language = $('.lang'), nav = $('nav');
+ const header=$('.bar'),article=!!document.body.dataset.paper;
+ const isEnglish = () => document.documentElement.lang === 'en';
+ function setLanguage(lang){
+  const english=lang==='en';
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.title=english?document.body.dataset.en:document.body.dataset.zh;
+  language.setAttribute('aria-label',english?'切换至中文':'Switch to English');
+  nav.setAttribute('aria-label',article?(english?'Article sections':'文章目录'):(english?'Main navigation':'主导航'));
+  $$('[data-en-label]').forEach(item=>item.setAttribute('aria-label',english?item.dataset.enLabel:item.dataset.zhLabel));
+  try{localStorage.setItem('portfolio.lang',lang)}catch{}
+ }
+ let lang='zh-CN';
+ try{lang=localStorage.getItem('portfolio.lang')||lang}catch{}
+ setLanguage(lang);
+ const navlinks=Array.from(nav.querySelectorAll('a[href^="#"]'));
+ const targets=navlinks.map(a=>document.getElementById(a.hash.slice(1)));
+ let previous,scheduled=false;
+ function active(){
+  scheduled=false;
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  header.classList.toggle('compact',scrollY>18);
+  let index=article?-1:0;
+  if(bottom)index=navlinks.length-1;
+  else if(article){
+    const edge=Math.max(125,Math.min(innerHeight*.32,195));
+    targets.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=edge)index=i});
+  }else if($('#research').getBoundingClientRect().top<=innerHeight*.45)index=1;
+  if(index===previous)return;
+  previous=index;
+  navlinks.forEach((link,i)=>i===index?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+ }
+ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(active)}}
+ document.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue);
+ active();
+
+ // Anchor the nearest visible block, since line wrapping changes with language.
+ const blocks=document.querySelectorAll(article?'#main .words, #cover, .story h2, .story section p, .example, .plot, .reference h3, .endnote':'#research, #papers, .entry .meta, .paper-figure, .entry h3, .entry .authors, .entry .links, .address');
+ function switchLanguage(next){
+   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+   const line=header.getBoundingClientRect().bottom+18;
+   let anchor,offset;
+   if(!atEnd&&scrollY>25){
+    for(const node of blocks){
+      const rect=node.getBoundingClientRect();
+      if(rect.bottom<line||rect.top>=innerHeight)continue;
+      if(!anchor||Math.abs(rect.top-line)<Math.abs(offset-line)){anchor=node;offset=rect.top}
+    }
+   }
+   setLanguage(next);
+   authorButton();
+   if(atEnd)window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+   else if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'});
+   queue();
+ }
+ language.addEventListener('click',()=>switchLanguage(isEnglish()?'zh-CN':'en'));
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    try{
+      const value=localStorage.getItem('portfolio.lang');
+      if(value&&document.documentElement.lang!==value)switchLanguage(value);
+    }catch{}
+  }
+  queue();
+ });
+
+ const more=$('.more'), rest=$('.rest-authors');
+ function authorButton(){
+  if(!more||!rest)return;
+  more.textContent=rest.hidden?(isEnglish()?', et al.':' 等 16 位作者'):(isEnglish()?'Show fewer':'收起');
+  more.setAttribute('aria-expanded',String(!rest.hidden));
+ }
+ more?.addEventListener('click',()=>{rest.hidden=!rest.hidden;authorButton();queue()});
+ authorButton();
+ const modal=$('.bib-dialog'),citation=$('#citation'),save=$('.download-bib');
+ // These controls are repeated for each paper. Name the target explicitly
+ // for readers navigating by link or button.
+ function nameActions(){
+  for(const row of document.querySelectorAll('.entry')){
+   const title=row.querySelector('h3 strong')?.textContent;
+   if(!title)continue;
+   row.querySelectorAll('.links a,.links button').forEach(action=>{
+    const label=action.querySelector(isEnglish()?'.lang-en':'.lang-zh')?.textContent||action.textContent.trim();
+    action.setAttribute('aria-label',label+' · '+title);
+   });
+  }
+ }
+ nameActions();
+ language.addEventListener('click',nameActions);
+ window.addEventListener('pageshow',nameActions);
+ $$('.bib').forEach(b=>b.addEventListener('click',()=>{
+  const source=b.closest('.entry')||document;
+  const name=source.querySelector('h3 strong')?.textContent||$('h1').textContent;
+  $('.bib-name').textContent=name;
+  citation.textContent=source.querySelector('.cite').textContent.trim();
+  save.href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(citation.textContent+'\n');
+  save.download=name+'.bib';
+  modal.showModal();citation.scrollTop=0;
+ }));
+ modal.querySelector('.dismiss').addEventListener('click',()=>modal.close());
+ modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+ const toast=$('.toast');
+ let notice;
+ $$('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const el=b.closest('dialog')?citation:$('.address a');
+  let ok=false;
+  try {await navigator.clipboard.writeText(el.textContent);ok=true}
+  catch {
+   const range=document.createRange();range.selectNodeContents(el);
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   try{ok=document.execCommand('copy')}catch{}
+   if(ok)selection.removeAllRanges();
+  }
+  const icon=b.querySelector('use');
+  if(ok){icon.setAttribute('href','#check');setTimeout(()=>icon.setAttribute('href','#copy'),1800)}
+  const parent=b.closest('dialog')||document.body;
+  parent.append(toast);toast.textContent=ok?(isEnglish()?'Copied':'已复制'):(isEnglish()?'Text selected. Copy manually.':'已选中文本，请手动复制');
+  clearTimeout(notice);notice=setTimeout(()=>toast.textContent='',2200);
+ }));
+})();
+
+(()=>{
+ const dialog=document.querySelector('#figzoom');
+ const figures=Array.from(dialog.querySelectorAll('figure'));
+ for(const button of document.querySelectorAll('button[data-figure]')){
+  button.addEventListener('click',()=>{
+   const figure=figures.find(el=>el.dataset.large===button.dataset.figure);
+   if(!figure)return;
+   for(const el of figures)el.hidden=el!==figure;
+   document.querySelector('#fig-head').textContent=document.documentElement.lang==='en'?figure.dataset.titleEn:figure.dataset.titleZh;
+   dialog.showModal();dialog.scrollTop=0;
+  });
+ }
+ dialog.addEventListener('click',e=>{
+   if(e.target!==dialog)return;
+   const r=dialog.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+ });
+})();
+
+;(()=>{
+ const controls=document.querySelector('.chart-controls');
+ const select=controls.querySelector('select');
+ const switches=[...controls.querySelectorAll('button')];
+ const frames=[...document.querySelectorAll('.chart-frame')];
+ let choice=0;
+ function update(){
+  const idx=(select?.selectedIndex||0)*switches.length + choice;
+  switches.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===choice)));
+  frames.forEach((frame,i)=>frame.hidden=i!==idx);
+ }
+ switches.forEach((b,i)=>b.addEventListener('click',()=>{choice=i;update()}));
+ select?.addEventListener('change',update);
+ window.addEventListener('pageshow',update);
+ update();
+ controls.hidden=false;
+})();
+
+(()=>{
+// The static illustration stays in place until its interactive version is ready.
+const example = document.querySelector('#example .example');
+const view = document.createElement('div');
+view.className='practice';
+const tr=(zh,en)=>'<span class="lang-zh">'+zh+'</span><span class="lang-en">'+en+'</span>';
+const $=s=>view.querySelector(s);
+const all=s=>Array.from(view.querySelectorAll(s));
+const glyph=d=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const nextArrow=glyph('M3 12h18m-8-8 8 8-8 8');
+const yes=glyph('M4 12l5 5L20 6');
+const no=glyph('M5 5l14 14M19 5 5 19');
+const loop=glyph('M3 11a9 9 0 1 1 2 7M3 4v7h7');
+const pressed=(btn,on)=>btn.setAttribute('aria-pressed',String(on));
+// Scroll just enough to keep feedback visible while leaving the controls in reach.
+function revealFeedback(node,trigger){
+ const end=node.getBoundingClientRect().bottom;
+ const start=trigger.getBoundingClientRect().top;
+ const maxMove=start-document.querySelector('.bar').getBoundingClientRect().bottom-14;
+ const shift=Math.min(maxMove,end+20-window.innerHeight);
+ if(shift>1)window.scrollBy({top:shift,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+
+const steps=[
+ {math:'x² − 3x = 0',name:tr('移项','Rearrange'),valid:true,
+  a:tr('等式两边同时减去 3x，左右仍然相等。','Subtracting 3x from both sides preserves the equality.'),
+  b:tr('如果 x 是负数，减去 3x 会改变等式吗？','Does subtracting 3x change the equality when x is negative?'),
+  why:tr('不论 x 的正负，两边都减去同一个量。加回 3x 就能恢复原式。','The same quantity is subtracted on each side for any real x. Adding 3x back recovers the original equation.')},
+ {math:'x(x − 3) = 0',name:tr('因式分解','Factor'),valid:true,
+  a:tr('左边两项都有因子 x，可以把它提出来。','Both terms on the left have a factor of x.'),
+  b:tr('提取公因子时，需要先假设 x 不为零吗？','Do we have to assume x is nonzero to factor it out?'),
+  why:tr('不用。把乘积展开就得到上一步，x = 0 时也成立。','No. Expanding the product recovers the previous line, even when x = 0.')},
+ {math:'x − 3 = 0',name:tr('两边除以 x','Divide by x'),valid:false,
+  a:tr('约掉 x 可以得到 x = 3，代回原式确实成立。','Dividing by x gives x = 3, which checks out in the original equation.'),
+  b:tr('当 x = 0 时，原式也是成立的。这时还能除以 x 吗？','Zero also satisfies the equation. Can we still divide by x in that case?'),
+  why:tr('除以 x 要求 x ≠ 0。由 x(x − 3) = 0 可知，完整的解是 x = 0 或 x = 3。','Dividing assumes x ≠ 0. Instead, setting each factor of x(x − 3) to zero gives both solutions, x = 0 and x = 3.')}
+];
+view.innerHTML='<div class="label" id="step-prompt">'+tr('选一步，看看双方的论据','Choose a step to inspect the arguments')+'</div>'+
+ '<div class="step-list" role="group" aria-labelledby="step-prompt">'+steps.map((s,i)=>
+ '<button type="button" aria-pressed="false"><span class="step-index">0'+(i+1)+'</span><span class="equation">'+s.math+
+ '</span><span class="step-note">'+s.name+'</span></button>').join('')+
+ '</div><div class="arguments" aria-live="polite" aria-atomic="true"></div>';
+const controls=all('.step-list button');
+function debate(i){
+ const item=steps[i];
+ controls.forEach((btn,j)=>pressed(btn,i===j));
+ $('.arguments').innerHTML='<div class="side a"><b>'+tr('辩手 A','Agent A')+'</b><span>'+item.a+'</span></div>'+
+ '<div class="side b"><b>'+tr('辩手 B','Agent B')+'</b><span>'+item.b+'</span></div>'+
+ '<div class="verdict"><strong class="'+(item.valid?'right':'miss')+'">'+(item.valid?yes+tr('这一步成立','Valid step'):no+tr('这一步丢了一个解','Lost a solution'))+'</strong><span>'+item.why+'</span></div>';
+}
+controls.forEach((btn,i)=>btn.addEventListener('click',()=>{debate(i);revealFeedback($('.verdict'),btn)}));
+debate(0);
+
+example.append(view);example.classList.add("interactive");
+})();</script>
+<script>// Three print-like article illustrations. All drawing is local, at display resolution.
+(()=>{
+ const {sin,cos,PI,abs,pow,min,max,sqrt}=Math;
+ function compose(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const pixelRatio=Math.min(2,window.devicePixelRatio||1);
+  const width=Math.round(w*pixelRatio),height=Math.round(h*pixelRatio);
+  if(canvas.width===width&&canvas.height===height&&canvas.dataset.ready)return;
+  canvas.width=width;canvas.height=height;
+  const g=canvas.getContext('2d',{alpha:false});
+  if(!g)return;
+  const W=440*w/h,H=440,C=W/2;
+  g.scale(width/W,height/H);
+  let seed=7392;
+  const random=()=>{seed=Math.imul(1664525,seed)+1013904223|0;return (seed>>>0)/4294967296};
+  function gradient(x1,y1,x2,y2,palette){
+   const l=g.createLinearGradient(x1,y1,x2,y2);
+   palette.forEach((col,i)=>l.addColorStop(i/(palette.length-1),col));
+   return l;
+  }
+  function halo(x,y,rx,ry,color){
+   g.save();g.translate(x,y);g.scale(rx,ry);
+   const shadow=g.createRadialGradient(0,0,0,0,0,1);
+   shadow.addColorStop(0,color);shadow.addColorStop(1,color.slice(0,7)+'00');
+   g.fillStyle=shadow;g.fillRect(-1,-1,2,2);g.restore();
+  }
+  function ground(colors){
+   g.fillStyle=gradient(0,0,W,H,colors);g.fillRect(0,0,W,H);
+  }
+  function stroke(color,lineWidth,opacity=1){
+   g.strokeStyle=color;g.lineWidth=lineWidth;g.globalAlpha=opacity;g.stroke();g.globalAlpha=1;
+  }
+  function translation(){
+   ground(['#142953','#11296a','#0c2356','#10356e']);
+   halo(.24*W,172,.49*W,353,'#227bffe0');halo(.82*W,290,.53*W,348,'#2ed7e699');
+   const spacing=min(.248*W,348);
+   const R=spacing*.78;
+   g.save();g.translate(C,220);
+   for(let dir of [-1,1]){
+    const x=dir*spacing;
+    for(let k=0;k<=50;k++){
+     const t=k/50;
+     g.beginPath();g.ellipse(x+dir*(k*6),0,R*.69+t*52,R*.69+t*66,0,0,Math.PI*2);
+     stroke(dir<0?'#a9d8ff':'#97ebff',.8,.34-.22*t);
+    }
+   }
+   const flow=gradient(-C,0,C,0,['#366de8','#aedaff','#d1f2ff','#83dbff','#51cadf']);
+   for(let i=0;i<76;i++){
+    const t=i/75-.5, offset=t*380;
+    g.beginPath();g.moveTo(-C-2,offset-27);
+    g.bezierCurveTo(-C*.42,offset+98,-spacing*.72,offset*.92-215,0,-offset*.56);
+    g.bezierCurveTo(spacing*.65,offset*.5+185,C*.56,-offset-125,C+2,-offset+27);
+    stroke(flow,1.05,.54+.2*cos(6.28*t));
+   }
+   for(let i=0;i<17;i++){
+    const t=(i-8)*3;
+    g.beginPath();g.moveTo(-C-5,98+t*2);
+    g.bezierCurveTo(-C*.32,200+t*4,-C*.13,35+t,-5,24+t*.38);
+    g.bezierCurveTo(C*.35,-8-t*2,C*.48,-270+t*4,C+5,-146-t*3);
+    stroke('#ffb987',1.5,.8);
+   }
+   for(let dir of [-1,1]){
+    const x=dir*spacing;
+    const glyph=dir===-1?'A':'文';
+    const size=dir===-1?min(spacing*1.31,351):min(spacing*1.11,269);
+    g.font=(dir===-1?'normal ':'500 ')+size+'px Georgia, "Songti SC","Noto Serif CJK SC","STSong","Times New Roman",serif';
+    g.textAlign='center';g.textBaseline='alphabetic';
+    const m=g.measureText(glyph),y=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+    g.save();g.lineJoin='round';
+    for(let z=12;z>=0;z--){
+     g.fillStyle=z===0?gradient(0,-140,0,140,['#ffffff','#d1ecff','#b6eaff']):'#122862';
+     g.fillText(glyph,x+z*1.95*dir,y+z*1.9);
+     if(z>0){g.strokeStyle=dir===1?'#80ebf9aa':'#96c9ffaa';g.lineWidth=.9;g.strokeText(glyph,x+z*1.95*dir,y+z*1.9)}
+    }
+    g.restore();
+   }
+   g.restore();
+  }
+  function debate(){
+   ground(['#25174f','#382769','#211738','#5a274e','#833857']);
+   halo(C,210,C*.78,390,'#0c081dd4');halo(C*.34,90,C*.69,365,'#8143ffc0');halo(C*1.72,196,C*.6,378,'#ee765fc2');
+   const d=min(248,C*.46);
+   for(const flip of [1,-1]){
+    g.save();g.translate(C-flip*d,0);g.scale(flip,1);
+    // A family of offset contours follows the profile of each speaker.
+    for(let i=0;i<94;i++){
+     const v=i/93,shift=pow(v,1.16)*C*.93;
+     g.save();g.translate(-shift,0);g.translate(0,222);g.rotate(-.2*v+.1*sin(v*6));g.scale(1+v*.7,1+v*.22);g.translate(0,-222);
+     g.beginPath();
+     g.moveTo(-322,-45);
+     g.bezierCurveTo(-105,-23,-36,21,-28,119);
+     g.bezierCurveTo(-27,136,-26,150,-33,162);
+     g.bezierCurveTo(-36,173,-17,198,1,219);
+     g.bezierCurveTo(11,233,-7,237,-22,240);
+     g.bezierCurveTo(-29,243,-24,250,-19,258);
+     g.bezierCurveTo(-13,266,-19,272,-32,274);
+     g.bezierCurveTo(-20,277,-17,284,-24,291);
+     g.bezierCurveTo(-36,304,-29,305,-30,317);
+     g.bezierCurveTo(-30,342,-50,350,-82,343);
+     g.bezierCurveTo(-142,328,-177,346,-159,465);
+     stroke(flip===1?'#d5bdff':'#ffcfab',i===0?3.4:1.35,.89-.62*v);
+     g.restore();
+    }
+    g.restore();
+   }
+   for(const flip of [1,-1]){
+    const col=flip===1?'#dac2ff':'#ffd0a4';
+    g.save();g.translate(C,220);g.scale(flip,flip);
+    for(let i=0;i<18;i++){
+     g.beginPath();g.moveTo(-d+36,flip===1?54:-54);
+     g.bezierCurveTo(-d*.45,flip===1?30:15,-d*.67,-179+i*3.8,29,-160+i*3.2);
+     g.bezierCurveTo(d*.67,-141+i*2.5,d*.64,-74+i*2,d*.77,-65+i*1.85);
+     stroke(col,i===0?2:1,.62-i*.018);
+    }
+    g.restore();
+   }
+   g.save();g.translate(C,219);
+   const em=min(105,d*.465);
+   g.textAlign='center';g.fillStyle='#fff0e3';
+   g.font='italic '+em*1.08+'px Georgia, "Times New Roman", serif';
+   g.fillText('x',-em*.82,em*.29);
+   g.font=em*.87+'px "Times New Roman",serif';
+   g.fillText('≠',0,em*.24);
+   g.font=em+'px "Times New Roman",serif';
+   g.fillText('0',em*.81,em*.33);
+   g.restore();
+  }
+  function reverse(){
+   ground(['#08283a','#0b3844','#08202a','#0b273b']);
+   halo(C*.55,146,C*.95,393,'#158aa4a8');halo(C*1.61,310,C*.91,350,'#32997b99');
+   const size=min(1,W/1010);
+   g.save();g.translate(C,220);g.scale(size,.6+size*.4);
+   const r=C/size;
+   for(let i=0;i<65;i++){
+    const v=i/64;
+    g.beginPath();g.moveTo(-r,400*v-68);
+    g.bezierCurveTo(-r*.6,390*v+6,-270,110+180*v,12,-44+104*v);
+    g.bezierCurveTo(320,-214+180*v,r*.63,392*v-370,r,400*v-260);
+    stroke('#7adccc',.84,.31);
+   }
+   // Draw the two crossings in depth order, with ruled curves on both faces.
+   const point=(t,v)=>{
+    const a=411*cos(t),b=139*sin(2*t);
+    const nx=sin(t),ny=.68*cos(t*2),k=v-.5;
+    const twist=2*t+.56;
+    return [a+k*(143*cos(twist)+74*nx),b+k*(111*sin(twist)+103*ny)];
+   };
+   function path(a,b,v){
+    g.beginPath();
+    for(let k=0;k<=260;k++){const [x,y]=point(a+k*(b-a)/260,v);if(!k)g.moveTo(x,y);else g.lineTo(x,y)}
+   }
+   for(const [a,b,front] of [[PI*.99,PI*2.009,false],[-.008*PI,PI*1.008,true]]){
+    path(a,b,0);for(let k=260;k>=0;k--)g.lineTo(...point(a+k*(b-a)/260,1));g.closePath();
+    g.fillStyle=gradient(-480,10,480,100,front?['#205784','#3774ac','#37a7a9','#51c291','#417d7e']:['#1b3d64','#123853','#10384b','#142f38','#215548']);g.fill();
+    for(let k=0;k<=37;k++){
+     path(a,b,k/37);
+     stroke(front?'#d3fff1':'#76d4e6',k===0||k===37?2.4:1.05,.5+.23*cos(k*.17));
+    }
+    for(let k=0;k<=148;k++){
+     let t=a+k*(b-a)/148;
+     g.beginPath();g.moveTo(...point(t,0));g.lineTo(...point(t,1));
+     stroke('#061b36',k%4?1.45:2.4,.6);
+    }
+   }
+   g.restore();
+  }
+  ({hallomtbench:translation,debate4math:debate,backmath:reverse})[canvas.dataset.art]();
+  // One small repeated grain tile gives the ink a consistent texture.
+  const tile=document.createElement('canvas');tile.width=tile.height=176;
+  const tc=tile.getContext('2d'),pixels=tc.createImageData(176,176);
+  for(let i=0;i<pixels.data.length;i+=4){
+   const ink=random()>.49?255:0;
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=ink;pixels.data[i+3]=random()*24;
+  }
+  tc.putImageData(pixels,0,0);
+  g.setTransform(1,0,0,1,0,0);g.fillStyle=g.createPattern(tile,'repeat');g.fillRect(0,0,width,height);
+  canvas.dataset.ready='yes';
+ }
+ const resize=new ResizeObserver(entries=>{for(const entry of entries)compose(entry.target)});
+ for(const canvas of document.querySelectorAll('canvas[data-art]')){compose(canvas);resize.observe(canvas)}
+})();
+</script>
+</body>
+</html>
