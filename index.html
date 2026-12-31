@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{if(localStorage.getItem('portfolio.lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<meta name="theme-color" content="#080b12">
+<title>Shaowei Zhang · 个人主页</title>
+<meta name="description" content="Shaowei Zhang · Tianjin University · PhD Candidate。研究数学推理、多模态数学推理、奖励系统和音频推理。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2072%2072%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2272%22%20height%3D%2272%22%20rx%3D%2215%22%20fill%3D%22%230d101a%22%2F%3E%3Cg%20transform%3D%22translate(6%2018)%22%20fill%3D%22%23f6f7fb%22%3E%3Cpath%20d%3D%22M8%202H31L26%209H12L9%2014H23L27%2018L17%2034H0L5%2027H13L17%2021H4L0%2016Z%22%2F%3E%0A%20%20%20%20%20%3Cpath%20d%3D%22M35%202H60L55%2010L34%2027H51L46%2034H21L26%2026L47%209H30Z%22%20fill%3D%22%23a7b7ff%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+@layer original {
+*,*::after,*::before{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,h1,h2,h3,p,ol,ul,figure,blockquote,dl,dd{margin:0}
+body{font:400 1rem/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+a{color:inherit;text-decoration:none}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:color .2s,border-color .2s,background-color .2s}
+img,svg,canvas{display:block;max-width:100%}
+svg{flex:none}
+.icon{height:1.22em;width:1.22em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+[hidden],:lang(zh) .lang-en,html[lang="en"] .lang-zh{display:none!important}
+::selection{background:var(--selection);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.skip{position:fixed;top:.6rem;left:1rem;transform:translateY(-160%);z-index:100;padding:.7rem 1rem;color:white;background:var(--ink)}
+.skip:focus{transform:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+:root{
+ color-scheme:dark;
+ --sans:Inter,"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ --ink:#f6f7fb;--muted:#b6becf;--accent:#a7b7ff;--paper:#080a10;--rule:#252934;--selection:#3a4779;
+ --frame:min(85%,1380px)
+}
+body{background:var(--paper);text-rendering:optimizeLegibility}
+a:hover,button:hover{color:var(--accent)}
+.wrap{width:var(--frame);margin:0 auto}
+.night{min-height:100svh;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;position:relative;background:radial-gradient(ellipse at 76% 50%,#18183191 0,transparent 53%),linear-gradient(140deg,#07090f,#0a0d15 88%,#090b12)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bar,.bar nav,.lang,.actions,.base,.button,.section-head,.links,.links a,.links button,.acl,.foot,.mail,.address,.diahead{display:flex;align-items:center}
+.bar{height:clamp(74px,10vh,104px);flex:none;position:relative;z-index:3}
+.mark{color:white}
+.sz{width:51px}
+.bar nav{gap:clamp(1.7rem,3.1vw,3.8rem);margin-left:auto}
+.bar nav a,.lang{font-size:.965rem;padding-block:.45rem;font-weight:450;white-space:nowrap;color:#c4c9d4}
+.bar nav a:hover,.bar nav a[aria-current],.lang:hover{color:white}
+.lang{gap:.54em;font-size:.9rem;margin-left:clamp(1.7rem,3.1vw,3.8rem)}
+.lang:before{content:'';border-left:1px solid #ffffff40;height:1rem;margin-right:clamp(.8rem,1.65vw,1.7rem)}
+.hero{display:grid;grid-template-columns:43% 57%;flex:1;align-items:center;position:relative}
+.intro{position:relative;z-index:1}
+h1{font-weight:600;line-height:.98;font-size:clamp(4rem,8.25vw,8.8rem);letter-spacing:-.051em;word-spacing:.025em;margin-left:-.046em}
+.period{color:var(--accent)}
+.split{display:block}
+.bio{margin-top:clamp(1.6rem,2.5vw,2.5rem);font-size:clamp(1.03rem,1.4vw,1.34rem);line-height:1.6;color:#c3cad9;letter-spacing:.025em;text-wrap:balance}
+:lang(en) .bio{letter-spacing:0}
+.actions{gap:.9rem;margin-top:clamp(1.8rem,2.85vw,2.7rem);flex-wrap:wrap}
+.button{min-height:3rem;gap:.62rem;font-weight:500;font-size:.97rem;border:1px solid #ffffff40;border-radius:2rem;padding:.67rem 1.45rem;white-space:nowrap;justify-content:center;line-height:1.4}
+.button.fill{background:var(--ink);color:#080a12;border-color:var(--ink)}
+.button.fill:hover{background:#d8deff;border-color:#d8deff}
+.button:not(.fill):hover{background:#ffffff0c;border-color:#e5e8f9;color:white}
+.orbit{position:relative;width:123%;margin:-5% -11.5%;aspect-ratio:640 / 535;transform:translateX(3%);align-self:center}
+#particles{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.base{height:clamp(76px,10vh,104px);flex:none;justify-content:flex-end;position:relative;z-index:2}
+.motion{border-radius:50%;border:1px solid #ffffff38;display:grid;place-items:center;width:37px;height:37px;color:#ced5e6}
+.motion:hover{border-color:white;color:white}
+.motion:not(.paused) .play,.paused .stop{display:none}
+.publications{padding-block:clamp(4rem,7.4vw,8rem)}
+.interests{margin-bottom:clamp(3.25rem,5.4vw,5.5rem);scroll-margin-top:clamp(2rem,4vw,4rem)}
+.interests h2{font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:.02em;color:var(--accent)}
+.interests ul{list-style:none;display:flex;align-items:baseline;flex-wrap:wrap;gap:.65rem clamp(1.35rem,3.5vw,3.8rem);margin-top:1rem;padding:0}
+.interests li{font-size:clamp(1.1rem,1.48vw,1.42rem);line-height:1.6;letter-spacing:-.01em;text-wrap:pretty}
+.interests .scope{color:var(--muted)}
+.section-head,.address,.diahead{justify-content:space-between;gap:1.2rem}
+.section-head{padding-bottom:clamp(2.2rem,3.8vw,4rem)}
+h2{font-size:clamp(1.95rem,3vw,3.2rem);letter-spacing:-.04em;font-weight:550;line-height:1.16}
+.acl{gap:.55rem;font-size:.95rem;color:#c1c9db}
+.entry{display:grid;grid-template-columns:23% 1fr;border-top:1px solid var(--rule);padding-block:clamp(2.15rem,3.6vw,3.8rem)}
+.entry:last-child{padding-bottom:0}
+.meta{display:flex;flex-direction:column;align-items:flex-start;gap:.36rem;color:var(--muted);font-size:.95rem}
+.meta time{font-size:1.35rem;font-weight:500;line-height:1.4;color:var(--ink);font-variant-numeric:tabular-nums}
+.publication-text{max-width:58rem}
+.entry h3{font-size:clamp(1.28rem,1.94vw,1.92rem);letter-spacing:-.023em;font-weight:500;line-height:1.3;text-wrap:pretty}
+.authors{color:var(--muted);font-size:1rem;line-height:1.74;margin-top:.93rem}
+.authors strong{font-weight:500;color:#e4eafb}
+.more{margin-left:.45em;border-bottom:1px dashed #858ca4;font-size:.925rem;line-height:1.5}
+.equal{display:inline-block;margin-left:.72em;font-size:.9rem}
+.links{flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:1.08rem}
+.links a,.links button{gap:.44rem;min-height:2rem;font-size:.925rem;color:var(--accent)}
+.links a:hover,.links button:hover{color:white}
+footer{background:#0d1018;border-top:1px solid var(--rule)}
+.address{padding-block:clamp(3.75rem,6.2vw,7.5rem);flex-wrap:wrap}
+.mail{gap:.6rem}
+.mail a{font-size:clamp(1.3rem,2.15vw,2.42rem);line-height:1.45;letter-spacing:-.03em}
+.mail button,.dismiss{color:var(--muted);padding:.62rem}
+.mail button:hover,.dismiss:hover{color:white}
+.foot{font-size:.9rem;padding:1.8rem 0 2.2rem;gap:2rem;border-top:1px solid var(--rule);color:var(--muted)}
+.foot a:last-child{margin-left:auto}
+dialog{border-radius:18px;margin:auto;width:min(90%,620px);padding:1.55rem;background:#111520;color:var(--ink);border:1px solid #34394b}
+dialog::backdrop{background:#0009;backdrop-filter:blur(6px)}
+dialog h3{font-size:1.42rem;font-weight:500}
+dialog .button{min-height:2.55rem}
+#citation{white-space:pre-wrap;overflow-wrap:anywhere;max-height:51svh;overflow-y:auto;background:#0a0c13;padding:1.15rem;font:.92rem/1.65 ui-monospace,Menlo,monospace;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);background:var(--ink);color:#01040a;border-radius:1.6rem;font-size:.93rem;padding:.6rem 1.4rem;z-index:20}
+.toast:empty{display:none}
+
+}
+@media(min-width:801px) and (max-height:810px){
+ .orbit{width:min(123%,102vh);margin-block:-6%;margin-inline:auto;left:50%;transform:translateX(-47%)}
+ .hero{min-height:0}
+}
+@media(min-width:801px) and (max-width:1090px){
+ :root{--frame:89%}
+ .hero{grid-template-columns:45% 55%}
+ .button{padding:.7rem 1.08rem;font-size:.92rem}
+ .orbit{width:122%;margin-inline:-11%;left:0;transform:translateX(2%)}
+ .bio{font-size:1rem}
+ .entry{grid-template-columns:24% 1fr}
+}
+@media(max-width:1120px){
+ html[lang=en] .interests ul{flex-direction:column;gap:.6rem}
+}
+@media(max-width:800px){
+ .interests ul{flex-direction:column;gap:.6rem}
+ .interests li{font-size:1.065rem}
+ .interests{margin-bottom:2.75rem}
+ :root{--frame:87%}
+ .night{background:radial-gradient(ellipse at 52% 37%,#17172eac,transparent 65%),#080b12}
+ .bar{height:70px}
+ .sz{width:43px}
+ .hero{padding:0 0 1.1rem;display:flex;flex-direction:column;justify-content:center;gap:0}
+ .orbit{order:1;width:min(124%,73svh,625px);margin:-3% auto 0;transform:none;flex:none;align-self:center;margin-inline:-12%}
+ .intro{width:100%;order:2;text-align:center;margin:-.7rem auto 0}
+ h1{font-size:clamp(2.55rem,10.68vw,4.85rem);white-space:nowrap;letter-spacing:-.052em;line-height:1.08}
+ .split{display:inline}
+ .bio{font-size:clamp(1rem,2.45vw,1.15rem);margin-top:1.05rem;letter-spacing:.01em}
+ .actions{margin-top:1.7rem;justify-content:center}
+ .button{font-size:.94rem;padding:.7rem 1.25rem;min-height:46px}
+ .base{height:70px}
+ .motion{width:34px;height:34px}
+ .entry{grid-template-columns:1fr;gap:1em}
+ .meta{flex-direction:row;gap:.72rem;align-items:baseline;font-size:.9rem}
+ .meta time{font-size:.97rem}
+ .entry h3{font-size:clamp(1.24rem,3.45vw,1.55rem)}
+ .authors{font-size:.96rem}
+ .address{align-items:start;flex-direction:column;gap:1.5rem}
+ .publications{padding-block:3.5rem}
+ .mail a{font-size:1.55rem}
+}
+@media(max-width:520px){
+ .bar{height:64px}.sz{width:38px}
+ .bar nav,.lang{font-size:.88rem}.bar nav{gap:1.26rem}.bar nav a{font-size:.875rem}
+ .lang{margin-left:1.25rem;gap:.42rem}
+ .lang:before{margin-right:.45rem}
+ .hero{padding-bottom:0}
+ .orbit{width:min(125%,68svh);margin-top:-4%}
+ .intro{margin-top:.2rem}
+ .bio{font-size:.955rem}
+ .actions{gap:.73rem}
+ .button{min-height:45px;padding:.7rem 1.1rem;font-size:.91rem;gap:.5rem}
+ .base{height:68px}
+ .acl{font-size:.89rem}
+ .section-head{gap:.85rem;flex-wrap:wrap}
+ .foot{font-size:.85rem;gap:.85rem;flex-wrap:wrap}
+ .links{gap:.6rem 1.34rem}
+ h2{font-size:1.8rem}
+}
+@media(max-width:375px){
+ .bar nav{gap:1.02rem}
+ .lang{margin-left:1rem}.lang .icon,.lang:before{display:none}
+ .button{min-height:43px;font-size:.875rem;padding:.65rem .9rem}
+ h1{font-size:10.6vw}
+ .bio{font-size:.89rem}
+ .actions{gap:.54rem}
+ .mail a{font-size:1.35rem}
+}
+@media print{
+ :root{color-scheme:light;--paper:white;--ink:#111;--muted:#222;--accent:#233ea1;--rule:#bbc1ce;--frame:94%}
+ .night,footer{background:white;min-height:0}
+ .hero{display:block}
+ .intro{text-align:left}
+ .bar,.base,.orbit,#sky,.links,.actions,button,.foot,.equal{display:none}
+ .split{display:inline}
+ .authors strong,.bio{color:var(--ink)}
+ h1{font-size:2.65rem}
+ .entry,.address,.publications{padding-block:1.15rem;break-inside:avoid}
+ .intro{margin-top:1.5rem}
+ .section-head{padding-bottom:1rem}
+ .interests{margin-bottom:1.6rem;break-inside:avoid}
+ .interests li{font-size:1rem}
+}
+.links .overview{color:var(--ink)}
+.links .overview:hover{color:var(--accent)}
+@media(max-width:540px){
+ .publication-text .links{gap:.35rem 1rem}
+ .publication-text .links a,.publication-text .links button{font-size:.9rem;gap:.35em}
+}
+@media(max-width:440px){
+ .publication-text .links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(1.75rem,8vw,3rem)}
+}
+.publication-text h3 a,.reference h3 a{display:block}
+.skip{background:var(--paper);color:var(--ink)}
+
+/* The hero keeps its original dimensions, including the space below the orbit. */
+.discover{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.65rem;color:#b9c2d6;font-size:.91rem;letter-spacing:.04em;white-space:nowrap;padding:.6rem 1rem 0}
+html[lang=en] .discover{letter-spacing:.007em}
+.discover::after{content:"";width:1px;height:clamp(1.28rem,3vh,2.4rem);background:linear-gradient(to bottom,#bdcbffbf,#8fa8ff26)}
+.discover:hover{color:#fff}
+.discover:hover::after{background:linear-gradient(to bottom,white,var(--accent))}
+.motion{width:41px;height:41px}
+#papers{scroll-margin-top:clamp(2.4rem,5vw,5rem)}
+.publications .entry{--hue:#afc8ff;position:relative;display:block;padding-left:27%;padding-block:clamp(2.45rem,3.7vw,4rem);scroll-margin-top:5.5svh}
+.publications .entry:first-of-type{scroll-margin-top:clamp(7rem,12vw,11rem)}
+.publications #debate4math{--hue:#e1b9ff}
+.publications #backmath{--hue:#93e6db}
+.publications .entry:last-child{margin-bottom:clamp(-4rem,-3.7vw,-2.45rem)}
+.entry .meta{display:flex;flex-direction:row;gap:.75rem;align-items:center;font-weight:500;margin-bottom:.85rem;line-height:1.4;font-size:.95rem}
+.entry .meta time{color:var(--muted);font-size:inherit;font-weight:400}
+.entry .meta span{color:var(--hue);display:inline-flex;align-items:center;gap:.75rem}
+.entry .meta span:before{content:'';display:block;width:1px;height:.81em;background:#596178}
+.entry h3 strong{font-weight:640}
+.entry h3 a{transition:color .24s}
+.entry h3 a:hover,.entry .links .overview:hover{color:var(--hue)}
+.entry:target{border-color:var(--hue)}
+
+.entry .authors{margin-top:.8rem}
+.entry .links{margin-top:.95rem}
+.entry .links a,.entry .links button{min-height:2.55rem}
+.entry .links a:hover,.entry .links button:hover{text-decoration:underline;text-underline-offset:.32rem;text-decoration-thickness:1px}
+.entry .more{white-space:nowrap}
+html[lang=en] .entry .more[aria-expanded=false]{margin-left:.04em}
+@media(min-width:801px) and (max-width:1160px){
+ .entry .links{gap:.35rem 1.2rem}
+ .entry .links a,.entry .links button{font-size:.908rem}
+}
+@media(max-width:800px){
+ .discover{font-size:.88rem;gap:.52rem}
+ .discover::after{height:1.27rem}
+ .motion{width:38px;height:38px}
+ .publications .entry{padding-left:0;padding-block:1.35rem 2.05rem}
+ .publications .entry:last-child{margin-bottom:-2rem}
+ .entry .meta{font-size:.925rem;min-height:4.05rem;margin-bottom:.38rem;padding-right:6.1rem}
+
+ .section-head{padding-bottom:1.75rem}
+ .entry h3{line-height:1.32}
+ .entry .links a,.entry .links button{min-height:2.72rem}
+ .entry .links{gap:.06rem 1.36rem}
+}
+@media(max-width:540px){
+ html[lang=en] .publications .entry:first-of-type{scroll-margin-top:9rem}
+ .publications{padding-block:3.2rem}
+ .entry .authors{font-size:1rem;line-height:1.67}
+ .entry .equal{display:block;margin:.26rem 0 0;font-size:.9rem}
+ .entry .links{gap:.02rem 1.15rem}
+ .entry .links a,.entry .links button{font-size:.93rem}
+ .entry .meta{min-height:3.75rem}
+
+}
+@media(max-width:490px){
+ .entry .links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(1.85rem,10.5vw,3.1rem);row-gap:0}
+}
+@media(max-width:350px){
+ .publications .entry:first-of-type{scroll-margin-top:9rem}
+ .entry .meta{gap:.54rem;font-size:.88rem}
+ .entry .meta span{gap:.54rem}
+ .entry .links{column-gap:1.55rem}
+}
+@media(prefers-reduced-motion:no-preference){html:not(:focus-within){scroll-behavior:auto}}
+@media print{
+ .discover{display:none}
+ .publications .entry{padding:1.1rem 0;margin:0}
+ .entry .meta{min-height:0;margin-bottom:.5rem}
+ .entry .meta span{color:var(--ink)}
+}
+
+
+.paper-figure{display:block;position:relative;overflow:hidden;border-radius:12px;border:1px solid #ffffff1d;background:#101621;cursor:zoom-in;color:#bac5d6;line-height:1;width:100%;text-align:left}
+.paper-figure:hover{border-color:var(--hue,var(--accent));color:white}
+.paper-figure>span,.figure-zoomed>span{display:block}
+.paper-figure>span svg,.figure-zoomed svg{display:block;width:100%;height:auto;letter-spacing:normal}
+.paper-figure .enlarge{position:absolute;right:5%;top:7.5%;width:5.3%;height:auto}
+.entry .paper-figure{position:absolute;top:50%;transform:translateY(-50%);left:0;width:31.5%}
+.publications .entry{padding-left:36%}
+.entry .links{column-gap:clamp(.95rem,1.9vw,1.8rem)}
+#cover{margin:0;display:block;grid-column:2;grid-row:1;align-self:center;justify-self:end;max-width:100%;width:100%}
+#cover figcaption{margin-top:.7rem;text-align:right}
+#cover .paper-figure{--hue:var(--accent)}
+.title-block .words{padding-right:clamp(1.5rem,4vw,4.2rem);grid-row:1}
+.figure-source{color:var(--muted);font-size:.9rem;line-height:1.6;text-decoration:underline;text-decoration-color:#8695b88a;text-underline-offset:.25em}
+.figure-source:hover{color:var(--ink)}
+#figzoom{width:min(95vw,clamp(456px,69svh,660px));max-width:95vw;max-height:92svh;overscroll-behavior:contain;padding:0;border-color:#32394c;background:#0e131f;scrollbar-color:#535d73 #111522}
+@media(min-width:541px){#figzoom:has([data-large="hallomtbench"]:not([hidden])){width:min(95vw,clamp(420px,56svh,580px))}}
+body:has(#figzoom[open]){overflow:hidden}
+#figzoom .diahead{position:sticky;top:0;background:#0e131ff7;gap:.55rem;padding:.7rem .95rem .7rem 1.45rem;border-bottom:1px solid var(--rule);z-index:1}
+#figzoom h3{font-size:clamp(1.03rem,2.1vw,1.23rem);font-weight:550;line-height:1.36;text-wrap:balance}
+#figzoom .dismiss{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+#figzoom figcaption{padding:1.15rem 1.5rem 1.4rem;border-top:1px solid var(--rule);font-size:1rem;color:#d4dbea;line-height:1.65}
+#figzoom .figure-original{margin-top:.55rem;font-size:.91rem;color:var(--muted)}
+#figzoom .figure-source{color:#b5ccff}
+#figzoom .figure-zoomed{overflow-x:auto;overscroll-behavior-x:contain}
+#figzoom .figure-zoomed>span{min-width:0}
+@media(max-width:1000px){
+ .entry .paper-figure{width:33.5%}
+ .publications .entry{padding-left:37.3%}
+ .entry .links{column-gap:1rem}
+ .entry .links a,.entry .links button{gap:.36rem}
+}
+@media(max-width:800px){
+ .publications .entry{display:flex;flex-direction:column;padding:1.85rem 0 1.8rem}
+ .entry .meta{min-height:0;padding:0;margin-bottom:1.14rem}
+ .entry .paper-figure{position:relative;top:auto;left:auto;transform:none;width:min(100%,27rem);margin:0 0 1.25rem}
+ .title-block .words{padding:0}
+ .masthead .title-block{padding-top:clamp(1.8rem,6vw,3rem);gap:2.4rem;padding-bottom:2.4rem}
+ #cover{order:2;width:min(100%,510px);margin:0;align-self:flex-start}
+ #cover figcaption{text-align:left}
+}
+@media(max-width:540px){
+ .entry .paper-figure{width:100%}
+ #figzoom .diahead{padding:.55rem .56rem .55rem 1.1rem}
+ #figzoom figcaption{padding:1rem}
+}
+@media print{#figzoom,.paper-figure,#cover{display:none}.publications .entry{padding-left:0}}
+
+:root{--bar-space:clamp(74px,10vh,104px);--slim:62px;--landing:calc(var(--slim) + clamp(1.65rem,3.2vw,3rem))}
+@media screen{
+ .night,.masthead{padding-top:var(--bar-space)}
+ .bar{position:fixed;inset:0 0 auto;z-index:10;isolation:isolate;height:var(--bar-space);transition:height .2s}
+ .bar::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:#090c14ed;border-bottom:1px solid #ffffff16;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transition:opacity .18s;pointer-events:none}
+ .bar.compact{height:var(--slim)}
+ .bar.compact::before{opacity:1}
+ .bar .sz{transition:width .2s}
+ .bar.compact .sz{width:41px}
+ .bar nav a,.bar .lang,.return-list{min-height:44px;display:flex;align-items:center;position:relative}
+ .bar nav a::after{content:"";position:absolute;bottom:.1rem;left:0;right:0;height:2px;border-radius:4px;transform:scaleX(0);background:var(--accent);transition:transform .2s}
+ .bar.compact nav a[aria-current]::after{transform:scaleX(1)}
+ .return-list{gap:.45rem;color:#ccd2df;white-space:nowrap;font-size:.96rem;margin-left:2.3rem}
+ .return-list .icon{transition:transform .2s}
+ .return-list:hover .icon{transform:translateX(-3px)}
+ .bar.paper-bar nav{gap:clamp(1.5rem,3vw,3rem)}
+ #papers,#research,.publications .entry,.story>section,#resources,#main{scroll-margin-top:var(--landing)}
+ .publications .entry:first-of-type,html[lang=en] .publications .entry:first-of-type{scroll-margin-top:calc(var(--slim) + clamp(7rem,10vw,10.5rem))}
+ #publications{scroll-margin-top:calc(var(--slim) - 12px)}
+ #resources{scroll-margin-top:calc(var(--slim) + .75rem)}
+ html{scroll-padding-top:0}
+ .work-tags{display:flex;flex-wrap:wrap;gap:.38rem .48rem;list-style:none;margin:.82rem 0 .72rem;padding:0}
+ .work-tags li{color:color-mix(in srgb,var(--hue) 84%,white);background:color-mix(in srgb,var(--hue) 8%,transparent);border:1px solid color-mix(in srgb,var(--hue) 16%,transparent);font-size:clamp(.815rem,1vw,.9rem);letter-spacing:.008em;line-height:1.4;padding:.23rem .63rem;border-radius:6px;font-weight:480}
+ .entry .authors{margin-top:.54rem;font-size:clamp(.9375rem,1.15vw,1.035rem);line-height:1.63}
+ .entry .links{margin-top:.66rem}
+ .entry .links a,.entry .links button{white-space:nowrap}
+ .entry .links .overview{color:var(--hue)}
+ .entry .links a:not(.overview),.entry .links button{color:#c5ccdf}
+ .entry .links a:hover,.entry .links button:hover{color:white}
+ .entry .links .overview:hover{color:var(--hue)}
+ .entry .meta{margin-bottom:.68rem}
+ .entry .authors .more{min-height:1.56rem}
+ .entry .authors .more[aria-expanded=true]{margin-left:.6em}
+ .entry:focus-within .paper-figure,.entry:has(h3 a:hover) .paper-figure{border-color:color-mix(in srgb,var(--hue) 45%,transparent)}
+ .entry .paper-figure:is(:hover,:focus-visible){border-color:var(--hue)}
+ .paper-figure .enlarge{transition:transform .22s}
+ .paper-figure:hover .enlarge{transform:scale(1.14)}
+ .foot a{padding-block:.46rem}
+ .bib-dialog .bib-name{color:var(--muted);font-size:.96rem;letter-spacing:0;display:inline-block;margin-left:.46rem}
+ .bib-dialog .diahead{gap:.3rem}
+ .bib-dialog .dismiss{margin-right:-.5rem;min-width:44px;min-height:44px}
+ .bib-dialog{max-height:92svh;overscroll-behavior:contain;padding:1.1rem 1.65rem 1.55rem}
+ .bib-dialog #citation{margin:.85rem 0 1.3rem;tab-size:2;line-height:1.6;user-select:text;scrollbar-color:#59637b #10131b}
+ body:has(.bib-dialog[open]){overflow:hidden}
+ .cite-actions{display:flex;align-items:center;gap:clamp(.8rem,3vw,1.6rem)}
+ .cite-actions .copy{color:var(--paper);background:var(--ink);padding:.56rem 1.1rem;min-height:44px}
+ .cite-actions .copy:hover{background:var(--accent)}
+ .download-bib{display:inline-flex;gap:.46em;color:#d6def4;align-items:center;min-height:44px;font-size:.945rem}
+ .download-bib:hover{color:var(--accent)}
+ .story h2,.entry h3,.summary{overflow-wrap:break-word}
+ #main .words{min-width:0}
+ .paper-bar .return-list:before{content:"";margin-right:1rem;border-left:1px solid #ffffff42;height:1rem}
+ .paper-bar .return-list{margin-left:1.5rem}
+}
+@media screen and (min-width:801px){
+ .publications .entry{padding-block:clamp(2rem,3.3vw,3.45rem);min-height:calc(min(26.775vw,435px) * .645 + 4.2rem)}
+ .publications .entry:last-child{margin-bottom:clamp(-3.45rem,-3.3vw,-2rem)}
+ .title-block .words h1{font-size:clamp(2.55rem,5.85vw,5.5rem)}
+}
+@media screen and (max-width:1000px){
+ .entry .links{column-gap:1.15rem}
+ .paper-bar .return-list{margin-left:1.15rem}
+ .paper-bar .return-list:before{margin-right:.65rem}
+}
+@media screen and (max-width:800px){
+ :root{--bar-space:70px;--slim:56px}
+ .publications .entry{gap:0}
+ .entry .publication-text{display:contents}
+ .entry .meta{margin:0 0 .87rem;order:1}
+ .entry h3{order:2;text-wrap:pretty}
+ .work-tags{order:3;margin:.8rem 0 .12rem}
+ .entry .authors{order:4;margin-top:.56rem}
+ .entry .paper-figure{order:5;margin:1.2rem 0 .42rem;width:min(100%,30rem)}
+ .entry .links{order:6;margin-top:.52rem;column-gap:1.5rem}
+ .bar.compact .sz{width:36px}
+ .bar.paper-bar nav{gap:clamp(1.15rem,3.2vw,1.55rem)}
+ .paper-bar .lang{margin-left:1.3rem}
+ .paper-bar .lang:before{margin-right:.55rem}
+ .story .reference .links{row-gap:.4rem}
+ .story .reference .links>*{min-height:42px}
+ .bar.paper-bar .return-list{font-size:.89rem}
+}
+@media screen and (max-width:650px){
+ .paper-bar .mark,.paper-bar .return-list::before{display:none}
+ .bar.paper-bar{width:91%}
+ .bar.paper-bar .return-list{margin:0;gap:.32rem}
+ .bar.paper-bar .lang:before{display:none}
+ .bar.paper-bar .lang{padding-inline:.1rem;gap:.38rem;justify-content:flex-end}
+ .bar.paper-bar .lang,.bar.paper-bar nav a,.bar.paper-bar .return-list{font-size:.89rem}
+ .paper-bar .lang .icon{display:none}
+ .bar.paper-bar nav{gap:clamp(.9rem,4vw,1.4rem)}
+ .bar.paper-bar nav{margin-inline:auto}
+ .bar.paper-bar .lang{margin-left:0}
+ .story .reference .links{display:grid;grid-template-columns:max-content max-content;column-gap:clamp(1.5rem,9vw,4rem);row-gap:0}
+}
+@media screen and (max-width:540px){
+ :root{--bar-space:64px;--slim:54px}
+ .entry .authors .equal{display:inline-block;margin:0 0 0 .55rem;font-size:.836rem}
+ .work-tags li{font-size:.8rem;padding:.22rem .51rem}
+ .entry .authors{font-size:.92rem}
+ .entry .links{display:grid;grid-template-columns:1fr 1fr;gap:0 .95rem}
+ .entry .links a,.entry .links button{gap:.5rem;font-size:.94rem;min-height:42px}
+ .entry .links :is(a,button){justify-self:start}
+ .entry .links a:not(.overview),.entry .links button{color:#ccd4e7}
+ .entry .paper-figure{margin-top:1rem;margin-bottom:.28rem}
+ .bar.compact .sz{width:34px}
+ .bib-dialog{width:94vw;max-width:94vw;padding:.78rem 1.05rem 1rem}
+ .bib-dialog #citation{font-size:.84rem;padding:.86rem;margin:.6rem 0 .85rem}
+ .bib-dialog .bib-name{font-size:.9rem;margin-left:.2rem}
+ .cite-actions :is(.copy,.download-bib){font-size:.9rem}
+ .cite-actions .copy{padding:.5rem .86rem}
+ .cite-actions{gap:1.2rem}
+ .foot{gap:1rem}
+ .foot a{padding:.36rem 0}
+ .bar.paper-bar nav{gap:clamp(.8rem,3.4vw,1.15rem)}
+ html[lang=en] .bar.paper-bar nav{gap:clamp(.6rem,2.8vw,.94rem)}
+}
+@media screen and (max-width:419px){
+ .bar.paper-bar .return-list span{display:none}
+ .bar.paper-bar .return-list{width:2rem}
+ .bar.paper-bar .return-list .icon{width:1.35rem;height:1.35rem}
+ .bar.paper-bar nav{gap:clamp(1.02rem,5vw,1.55rem)}
+ html[lang=en] .bar.paper-bar nav{gap:clamp(.6rem,3.7vw,1rem)}
+ .bar.paper-bar nav a{font-size:.875rem}
+ .bar.paper-bar .lang{width:2rem}
+ .entry .authors .equal{display:block;margin:.2rem 0 0}
+ .foot{gap:.82rem}
+}
+@media screen and (max-width:359px){
+ html[lang=en] .bar.paper-bar nav{gap:.685rem}
+ html[lang=en] .bar.paper-bar nav a{font-size:.806rem}
+ .bar.paper-bar .return-list,.bar.paper-bar .lang{width:1.7rem}
+ .entry .links a,.entry .links button{font-size:.875rem}
+ .entry .links{column-gap:.5rem}
+ .story .reference .links{column-gap:.9rem}
+ .story .reference .links>*{font-size:.86rem;gap:.27rem}
+ .foot{gap:.6rem;font-size:.8rem}
+}
+@media print{.work-tags{display:flex;list-style:none;gap:1.2rem;font-size:.88rem;padding:0;margin:.65rem 0}}
+
+</style>
+</head>
+<body id="top" data-zh="Shaowei Zhang · 个人主页" data-en="Shaowei Zhang · Homepage">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="scholar" viewBox="0 0 24 24">
+   <path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M5.5 11v5.6c3.9 3.1 9.3 3.1 13 0V11m3.5-2v7"/>
+ </symbol>
+ <symbol id="mail" viewBox="0 0 24 24">
+  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.4 8.5-6.4"/>
+ </symbol>
+ <symbol id="paper" viewBox="0 0 24 24">
+  <path d="M5 2.5h9l5 5v14H5zM14 3v5h4M8.5 12h7m-7 4h5"/>
+ </symbol>
+ <symbol id="dataset" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="5.5" rx="8" ry="3.25"/><path d="M4 5.5v13c0 4.33 16 4.33 16 0v-13M4 12c0 4.33 16 4.33 16 0"/>
+ </symbol>
+ <symbol id="copy" viewBox="0 0 24 24">
+  <rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15.7 5V4.5c0-1-.6-1.7-1.7-1.7H5a2 2 0 0 0-2 2v9c0 1 .8 2 2 2h.3"/>
+ </symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+ <symbol id="globe" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9.75"/><ellipse cx="12" cy="12" rx="4.3" ry="9.75"/><path d="M2.5 12h19"/>
+ </symbol>
+ <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+ <symbol id="quote" viewBox="0 0 24 24"><path d="M9.8 5C6 5 3 8 3 13v5h6.8v-7H6c0-2 2-3 3.8-3.2zm11 0c-3.8 0-6.8 3-6.8 8v5h6.8v-7H17c0-2 2-3 3.8-3.2z"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4.5V19c4-.6 7-.6 10 1 3-1.6 6-1.6 10-1V4.5C18 4 15 4 12 6zm0 0v14"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18M11 4l-8 8 8 8"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span class="lang-zh">跳至正文</span><span class="lang-en">Skip to content</span></a>
+<header class="bar wrap">
+  <a href="#top" class="mark" aria-label="Shaowei Zhang"><svg class="sz" viewBox="0 0 60 36" fill="currentColor" aria-hidden="true">
+     <path d="M8 2H31L26 9H12L9 14H23L27 18L17 34H0L5 27H13L17 21H4L0 16Z"/>
+     <path d="M35 2H60L55 10L34 27H51L46 34H21L26 26L47 9H30Z" fill="var(--accent)"/>
+    </svg></a>
+  <nav>
+   <a href="#top" aria-current="location"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+   <a href="#papers"><span class="lang-zh">论文</span><span class="lang-en">Papers</span></a>
+   <a href="#contact"><span class="lang-zh">联系</span><span class="lang-en">Contact</span></a>
+  </nav>
+  <button type="button" class="lang"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+ </header>
+<main>
+<section class="night">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div id="main" class="hero wrap">
+  <div class="intro">
+   <h1>Shaowei<span class="split"> </span>Zhang<span class="period" aria-hidden="true">.</span></h1>
+   <p class="bio" lang="en">Tianjin University · PhD Candidate</p>
+   <div class="actions">
+    <a class="button fill" href="https://scholar.google.com/citations?user=X2PbxD4AAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+    <a class="button" href="mailto:swzhang@tju.edu.cn"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span class="lang-zh">给我写信</span><span class="lang-en">Email me</span></a>
+   </div>
+  </div>
+  <div class="orbit">
+    <canvas id="particles" aria-hidden="true"></canvas>
+  </div>
+ </div>
+ <div class="base wrap">
+    <a class="discover" href="#publications"><span class="lang-zh">研究与论文</span><span class="lang-en">Research &amp; papers</span></a>
+    <button class="motion" type="button">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="play" fill="currentColor" d="M6 4l13 8-13 8Z"/></svg>
+  </button></div>
+</section>
+<section id="publications" class="wrap publications">
+ <section id="research" class="interests" aria-labelledby="interests-title">
+  <h2 id="interests-title"><span class="lang-zh">研究兴趣</span><span class="lang-en">Research interests</span></h2>
+  <ul>
+   <li><span class="lang-zh">数学推理</span><span class="lang-en">Mathematical reasoning</span></li>
+   <li><span class="lang-zh">多模态数学推理</span><span class="lang-en">Multimodal mathematical reasoning</span></li>
+   <li><span class="lang-zh">奖励系统</span><span class="lang-en">Reward systems</span></li>
+   <li><span class="lang-zh">音频推理</span><span class="lang-en">Audio reasoning</span></li>
+  </ul>
+ </section>
+ <div class="section-head" id="papers">
+   <h2><span class="lang-zh">精选论文</span><span class="lang-en">Selected papers</span></h2>
+   <a href="https://aclanthology.org/people/shaowei-zhang/" target="_blank" rel="noopener" class="acl"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>ACL Anthology</a>
+ </div>
+ <article class="entry" id="hallomtbench">
+  <div class="meta"><time>2026</time><span>EMNLP</span></div>
+  <button type="button" class="paper-figure" data-figure="hallomtbench" data-zh-label="放大查看HalloMTBench · 21 个模型的翻译幻觉率" data-en-label="Enlarge HalloMTBench · Translation hallucinations across 21 models" aria-haspopup="dialog"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>HalloMTBench · 21 个模型的翻译幻觉率</title><desc>每根柱子代表一个模型在 HalloMTBench 上的幻觉率，按从低到高排列。数值沿用原图的一位小数。 2026.emnlp-main.1546, Fig. 5.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#101927" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="17" fill="#f4f6ff" font-weight="600">翻译幻觉率</text><text x="119" y="31" text-anchor="start" font-size="15" fill="#b5c2d9" font-weight="450">·  21 个模型</text><path d="M52 190H340" stroke="#4d5e7a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="194" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">0%</text><path d="M52 127.4H340" stroke="#354361" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="131.4" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">20%</text><path d="M52 64.80000000000001H340" stroke="#354361" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="68.80000000000001" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">40%</text><rect x="53.00" y="153.69" width="9.7" height="36.31" rx="1.9" fill="hsl(192,84%,71%)" stroke="none" stroke-width="1"/><rect x="66.75" y="152.44" width="9.7" height="37.56" rx="1.9" fill="hsl(194.05,84%,71.34%)" stroke="none" stroke-width="1"/><rect x="80.50" y="150.88" width="9.7" height="39.13" rx="1.9" fill="hsl(196.1,84%,71.68%)" stroke="none" stroke-width="1"/><rect x="94.25" y="149.94" width="9.7" height="40.06" rx="1.9" fill="hsl(198.15,84%,72.02%)" stroke="none" stroke-width="1"/><rect x="108.00" y="149.94" width="9.7" height="40.06" rx="1.9" fill="hsl(200.2,84%,72.36%)" stroke="none" stroke-width="1"/><rect x="121.75" y="149.62" width="9.7" height="40.38" rx="1.9" fill="hsl(202.25,84%,72.7%)" stroke="none" stroke-width="1"/><rect x="135.50" y="148.37" width="9.7" height="41.63" rx="1.9" fill="hsl(204.3,84%,73.04%)" stroke="none" stroke-width="1"/><rect x="149.25" y="148.37" width="9.7" height="41.63" rx="1.9" fill="hsl(206.35,84%,73.38%)" stroke="none" stroke-width="1"/><rect x="163.00" y="146.81" width="9.7" height="43.19" rx="1.9" fill="hsl(208.4,84%,73.72%)" stroke="none" stroke-width="1"/><rect x="176.75" y="145.55" width="9.7" height="44.45" rx="1.9" fill="hsl(210.45,84%,74.06%)" stroke="none" stroke-width="1"/><rect x="190.50" y="143.68" width="9.7" height="46.32" rx="1.9" fill="hsl(212.5,84%,74.4%)" stroke="none" stroke-width="1"/><rect x="204.25" y="140.55" width="9.7" height="49.45" rx="1.9" fill="hsl(214.55,84%,74.74%)" stroke="none" stroke-width="1"/><rect x="218.00" y="140.23" width="9.7" height="49.77" rx="1.9" fill="hsl(216.6,84%,75.08%)" stroke="none" stroke-width="1"/><rect x="231.75" y="137.42" width="9.7" height="52.58" rx="1.9" fill="hsl(218.65,84%,75.42%)" stroke="none" stroke-width="1"/><rect x="245.50" y="137.10" width="9.7" height="52.90" rx="1.9" fill="hsl(220.7,84%,75.76%)" stroke="none" stroke-width="1"/><rect x="259.25" y="131.78" width="9.7" height="58.22" rx="1.9" fill="hsl(222.75,84%,76.1%)" stroke="none" stroke-width="1"/><rect x="273.00" y="130.53" width="9.7" height="59.47" rx="1.9" fill="hsl(224.8,84%,76.44%)" stroke="none" stroke-width="1"/><rect x="286.75" y="128.97" width="9.7" height="61.03" rx="1.9" fill="hsl(226.85,84%,76.78%)" stroke="none" stroke-width="1"/><rect x="300.50" y="126.77" width="9.7" height="63.23" rx="1.9" fill="hsl(228.9,84%,77.12%)" stroke="none" stroke-width="1"/><rect x="314.25" y="99.23" width="9.7" height="90.77" rx="1.9" fill="hsl(230.95,84%,77.46000000000001%)" stroke="none" stroke-width="1"/><rect x="328.00" y="65.43" width="9.7" height="124.57" rx="1.9" fill="hsl(233,84%,77.8%)" stroke="none" stroke-width="1"/><text x="52" y="143.692" text-anchor="start" font-size="15" fill="#92e4ff" font-weight="600">11.6%</text><text x="340" y="56.426000000000016" text-anchor="end" font-size="15" fill="#a3c5ff" font-weight="600">39.8%</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>HalloMTBench · Translation hallucinations across 21 models</title><desc>Each bar shows the hallucination rate of one model on HalloMTBench, ordered from low to high and rounded as in the paper. 2026.emnlp-main.1546, Fig. 5.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#101927" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="16" fill="#f4f6ff" font-weight="600">Translation hallucination rate</text><path d="M52 190H340" stroke="#4d5e7a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="194" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">0%</text><path d="M52 127.4H340" stroke="#354361" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="131.4" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">20%</text><path d="M52 64.80000000000001H340" stroke="#354361" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="68.80000000000001" text-anchor="end" font-size="13" fill="#b5c2d9" font-weight="450">40%</text><rect x="53.00" y="153.69" width="9.7" height="36.31" rx="1.9" fill="hsl(192,84%,71%)" stroke="none" stroke-width="1"/><rect x="66.75" y="152.44" width="9.7" height="37.56" rx="1.9" fill="hsl(194.05,84%,71.34%)" stroke="none" stroke-width="1"/><rect x="80.50" y="150.88" width="9.7" height="39.13" rx="1.9" fill="hsl(196.1,84%,71.68%)" stroke="none" stroke-width="1"/><rect x="94.25" y="149.94" width="9.7" height="40.06" rx="1.9" fill="hsl(198.15,84%,72.02%)" stroke="none" stroke-width="1"/><rect x="108.00" y="149.94" width="9.7" height="40.06" rx="1.9" fill="hsl(200.2,84%,72.36%)" stroke="none" stroke-width="1"/><rect x="121.75" y="149.62" width="9.7" height="40.38" rx="1.9" fill="hsl(202.25,84%,72.7%)" stroke="none" stroke-width="1"/><rect x="135.50" y="148.37" width="9.7" height="41.63" rx="1.9" fill="hsl(204.3,84%,73.04%)" stroke="none" stroke-width="1"/><rect x="149.25" y="148.37" width="9.7" height="41.63" rx="1.9" fill="hsl(206.35,84%,73.38%)" stroke="none" stroke-width="1"/><rect x="163.00" y="146.81" width="9.7" height="43.19" rx="1.9" fill="hsl(208.4,84%,73.72%)" stroke="none" stroke-width="1"/><rect x="176.75" y="145.55" width="9.7" height="44.45" rx="1.9" fill="hsl(210.45,84%,74.06%)" stroke="none" stroke-width="1"/><rect x="190.50" y="143.68" width="9.7" height="46.32" rx="1.9" fill="hsl(212.5,84%,74.4%)" stroke="none" stroke-width="1"/><rect x="204.25" y="140.55" width="9.7" height="49.45" rx="1.9" fill="hsl(214.55,84%,74.74%)" stroke="none" stroke-width="1"/><rect x="218.00" y="140.23" width="9.7" height="49.77" rx="1.9" fill="hsl(216.6,84%,75.08%)" stroke="none" stroke-width="1"/><rect x="231.75" y="137.42" width="9.7" height="52.58" rx="1.9" fill="hsl(218.65,84%,75.42%)" stroke="none" stroke-width="1"/><rect x="245.50" y="137.10" width="9.7" height="52.90" rx="1.9" fill="hsl(220.7,84%,75.76%)" stroke="none" stroke-width="1"/><rect x="259.25" y="131.78" width="9.7" height="58.22" rx="1.9" fill="hsl(222.75,84%,76.1%)" stroke="none" stroke-width="1"/><rect x="273.00" y="130.53" width="9.7" height="59.47" rx="1.9" fill="hsl(224.8,84%,76.44%)" stroke="none" stroke-width="1"/><rect x="286.75" y="128.97" width="9.7" height="61.03" rx="1.9" fill="hsl(226.85,84%,76.78%)" stroke="none" stroke-width="1"/><rect x="300.50" y="126.77" width="9.7" height="63.23" rx="1.9" fill="hsl(228.9,84%,77.12%)" stroke="none" stroke-width="1"/><rect x="314.25" y="99.23" width="9.7" height="90.77" rx="1.9" fill="hsl(230.95,84%,77.46000000000001%)" stroke="none" stroke-width="1"/><rect x="328.00" y="65.43" width="9.7" height="124.57" rx="1.9" fill="hsl(233,84%,77.8%)" stroke="none" stroke-width="1"/><text x="52" y="143.692" text-anchor="start" font-size="15" fill="#92e4ff" font-weight="600">11.6%</text><text x="340" y="56.426000000000016" text-anchor="end" font-size="15" fill="#a3c5ff" font-weight="600">39.8%</text></svg></span><svg class="enlarge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15.4 15.4L21 21M10 7v6M7 10h6"/></svg></button>
+  <div class="publication-text">
+   <h3 lang="en"><a href="papers/hallomtbench.html"><strong>HalloMTBench</strong>: A Large-Scale Human-Verified Benchmark for Diagnosing Hallucination Triggers in LLM Translation</a></h3>
+   <ul class="work-tags" lang="en"><li>Translation</li><li>Benchmark</li></ul>
+   <p class="authors"><strong>Shaowei Zhang</strong>*, Heng Liu*<span class="rest-authors" hidden>, Xinwei Wu, Hao Wang, Yangyang Liu, Xiaohu Zhao, Jianxiang Peng, Tianhao Shen, Jiang Zhou, Bo Zeng, Tianyu Dong, Dan Shi, Linlong Xu, Longyue Wang, Deyi Xiong, Weihua Luo</span><button type="button" class="more" aria-expanded="false"><span class="lang-zh">等 16 位作者</span><span class="lang-en">et al.</span></button>
+ <span class="equal"><span class="lang-zh">* 共同一作</span><span class="lang-en">* Equal contribution</span></span></p>
+   <div class="links">
+    <a class="overview" href="papers/hallomtbench.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span class="lang-zh">研究介绍</span><span class="lang-en">Overview</span></a>
+    <a href="https://aclanthology.org/2026.emnlp-main.1546.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+    <a href="https://huggingface.co/datasets/ATH-MaaS/HalloMTBench" target="_blank" rel="noopener" title="HalloMTBench · Hugging Face"><svg class="icon" aria-hidden="true"><use href="#dataset"/></svg><span class="lang-zh">数据集</span><span class="lang-en">Dataset</span></a>
+    <button class="bib" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+    
+  </div>
+   <pre hidden class="cite">@inproceedings{zhang-etal-2026-hallomtbench,
+  title = {{HalloMTBench}: A Large-Scale Human-Verified Benchmark for Diagnosing Hallucination Triggers in {LLM} Translation},
+  author = {Zhang, Shaowei and Liu, Heng and Wu, Xinwei and Wang, Hao and Liu, Yangyang and Zhao, Xiaohu and Peng, Jianxiang and Shen, Tianhao and Zhou, Jiang and Zeng, Bo and Dong, Tianyu and Shi, Dan and Xu, Linlong and Wang, Longyue and Xiong, Deyi and Luo, Weihua},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
+  year = {2026},
+  pages = {35261--35281},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/2026.emnlp-main.1546},
+  url = {https://aclanthology.org/2026.emnlp-main.1546/}
+}</pre>
+  </div>
+ </article>
+<article class="entry" id="debate4math">
+  <div class="meta"><time>2025</time><span>ACL Findings</span></div>
+  <button type="button" class="paper-figure" data-figure="debate4math" data-zh-label="放大查看Debate4MATH · 从逐步辩论到模型训练" data-en-label="Enlarge Debate4MATH · From debate to model training" aria-haspopup="dialog"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · 从逐步辩论到模型训练</title><desc>两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="17" fill="#f4f6ff" font-weight="600">MRM · 逐步辩论</text><rect x="18" y="57" width="113" height="48" rx="11" fill="#a3c5ff10" stroke="#a3c5ff8c" stroke-width="1"/><rect x="18" y="151" width="113" height="48" rx="11" fill="#ffc59410" stroke="#ffc5948c" stroke-width="1"/><g transform="translate(40 81) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(40 175) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="89" y="86" text-anchor="middle" font-size="16" fill="#a3c5ff" font-weight="570">辩手 A</text><text x="89" y="180" text-anchor="middle" font-size="16" fill="#ffc594" font-weight="570">辩手 B</text><path d="M74 113V143M70 118L74 113 78 118M70 138L74 143 78 138" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M131 81H142 Q153 81 153 92V164Q153 175 142 175H131" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M153 128H174" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M169 124l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="179" y="83" width="74" height="90" rx="13" fill="#e2b7ff0e" stroke="#e2b7ff80" stroke-width="1"/><g transform="translate(216 114) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="216" y="155" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="600">评判</text><path d="M253 128H276" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M271 124l5 4-5 4" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="311" cy="113" r="20" fill="#e2b7ff20"/><text x="311" y="120" text-anchor="middle" font-size="21" fill="#e2b7ff" font-weight="650">R</text><text x="311" y="154" text-anchor="middle" font-size="15" fill="#f4f6ff" font-weight="520">逐步奖励</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · From debate to model training</title><desc>Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward. 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="16" fill="#f4f6ff" font-weight="600">MRM · Step-level debate</text><rect x="18" y="57" width="113" height="48" rx="11" fill="#a3c5ff10" stroke="#a3c5ff8c" stroke-width="1"/><rect x="18" y="151" width="113" height="48" rx="11" fill="#ffc59410" stroke="#ffc5948c" stroke-width="1"/><g transform="translate(40 81) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(40 175) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="89" y="86" text-anchor="middle" font-size="16" fill="#a3c5ff" font-weight="570">Agent A</text><text x="89" y="180" text-anchor="middle" font-size="16" fill="#ffc594" font-weight="570">Agent B</text><path d="M74 113V143M70 118L74 113 78 118M70 138L74 143 78 138" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M131 81H142 Q153 81 153 92V164Q153 175 142 175H131" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M153 128H174" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M169 124l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="179" y="83" width="74" height="90" rx="13" fill="#e2b7ff0e" stroke="#e2b7ff80" stroke-width="1"/><g transform="translate(216 114) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="216" y="155" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="600">Judge</text><path d="M253 128H276" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M271 124l5 4-5 4" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="311" cy="113" r="20" fill="#e2b7ff20"/><text x="311" y="120" text-anchor="middle" font-size="21" fill="#e2b7ff" font-weight="650">R</text><text x="311" y="154" text-anchor="middle" font-size="15" fill="#f4f6ff" font-weight="520">Reward</text></svg></span><svg class="enlarge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15.4 15.4L21 21M10 7v6M7 10h6"/></svg></button>
+  <div class="publication-text">
+   <h3 lang="en"><a href="papers/debate4math.html"><strong>Debate4MATH</strong>: Multi-Agent Debate for Fine-Grained Reasoning in Math</a></h3>
+   <ul class="work-tags" lang="en"><li>Math Reasoning</li><li>Multi-Agent Debate</li></ul>
+   <p class="authors"><strong>Shaowei Zhang</strong>, Deyi Xiong</p>
+   <div class="links">
+    <a class="overview" href="papers/debate4math.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span class="lang-zh">研究介绍</span><span class="lang-en">Overview</span></a>
+    <a href="https://aclanthology.org/2025.findings-acl.862.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+    <a href="https://github.com/tjunlp-lab/Debate4Math" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span class="lang-zh">代码与数据</span><span class="lang-en">Code & data</span></a>
+    <button class="bib" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+    
+  </div>
+   <pre hidden class="cite">@inproceedings{zhang-xiong-2025-debate4math,
+  title = {{Debate4MATH}: Multi-Agent Debate for Fine-Grained Reasoning in Math},
+  author = {Zhang, Shaowei and Xiong, Deyi},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  year = {2025},
+  pages = {16810--16824},
+  publisher = {Association for Computational Linguistics},
+  doi = {10.18653/v1/2025.findings-acl.862},
+  url = {https://aclanthology.org/2025.findings-acl.862/}
+}</pre>
+  </div>
+ </article>
+<article class="entry" id="backmath">
+  <div class="meta"><time>2025</time><span>COLING Industry</span></div>
+  <button type="button" class="paper-figure" data-figure="backmath" data-zh-label="放大查看BackMATH · 正向与反向推理的联合训练" data-en-label="Enlarge BackMATH · Training in both directions" aria-haspopup="dialog"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>BackMATH · 正向与反向推理的联合训练</title><desc>PRM 评估正向解题步骤，BackPRM 评估反向问题及其推导。两项分数取平均，反馈给 PPO 更新模型。 2025.coling-industry.40, Fig. 3.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#0f1921" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="17" fill="#f4f6ff" font-weight="600">双向过程奖励</text><g transform="translate(49 116) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#a3c5ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#a3c5ff"/><circle cx="-15" cy="10" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="-16" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="0" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="16" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="-9" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="9" r="3.1" fill="#a3c5ff"/></g><text x="49" y="154" text-anchor="middle" font-size="15.5" fill="#f4f6ff" font-weight="500">解题模型</text><path d="M70 116H85Q94 116 94 107V84Q94 75 103 75H116M94 104V157Q94 166 103 166H116" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M111 71l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M111 162l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="121" y="55" width="113" height="41" rx="9" fill="#a3c5ff12" stroke="#a3c5ff90" stroke-width="1"/><text x="177.5" y="81" text-anchor="middle" font-size="17" fill="#a3c5ff" font-weight="600">PRM</text><rect x="121" y="146" width="113" height="41" rx="9" fill="#8ae7d312" stroke="#8ae7d390" stroke-width="1"/><text x="177.5" y="172" text-anchor="middle" font-size="17" fill="#8ae7d3" font-weight="600">BackPRM</text><text x="177.5" y="115" text-anchor="middle" font-size="14" fill="#b5c2d9" font-weight="500">正向评分</text><text x="177.5" y="205" text-anchor="middle" font-size="14" fill="#b5c2d9" font-weight="500">反向评分</text><path d="M234 75H252Q264 75 264 87V155Q264 166 252 166H234" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M264 116H286" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M281 112l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="312" cy="116" r="21" fill="#8ae7d321"/><text x="312" y="123" text-anchor="middle" font-size="23" fill="#8ae7d3" font-weight="650">½</text><text x="312" y="155" text-anchor="middle" font-size="15.5" fill="#8ae7d3" font-weight="550">取平均</text><path d="M312 171V201Q312 214 299 214H61Q49 214 49 202V169" stroke="#8ae7d3aa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M45 174L49 169 53 174" stroke="#8ae7d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="61" y="200" width="47" height="18" rx="1" fill="#0f1921" stroke="none" stroke-width="1"/><text x="85" y="214" text-anchor="middle" font-size="13.5" fill="#8ae7d3" font-weight="600">PPO</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 232" width="720" height="464" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>BackMATH · Training in both directions</title><desc>PRM scores forward steps. BackPRM evaluates the reverse problem and its solution. PPO uses the mean of the two scores to update the model. 2025.coling-industry.40, Fig. 3.</desc><rect x="0" y="0" width="360" height="232" rx="0" fill="#0f1921" stroke="none" stroke-width="1"/><text x="20" y="31" text-anchor="start" font-size="16" fill="#f4f6ff" font-weight="600">Bidirectional process rewards</text><g transform="translate(49 116) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#a3c5ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#a3c5ff"/><circle cx="-15" cy="10" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="-16" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="0" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="16" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="-9" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="9" r="3.1" fill="#a3c5ff"/></g><text x="49" y="154" text-anchor="middle" font-size="15.5" fill="#f4f6ff" font-weight="500">Policy</text><path d="M70 116H85Q94 116 94 107V84Q94 75 103 75H116M94 104V157Q94 166 103 166H116" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M111 71l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M111 162l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="121" y="55" width="113" height="41" rx="9" fill="#a3c5ff12" stroke="#a3c5ff90" stroke-width="1"/><text x="177.5" y="81" text-anchor="middle" font-size="17" fill="#a3c5ff" font-weight="600">PRM</text><rect x="121" y="146" width="113" height="41" rx="9" fill="#8ae7d312" stroke="#8ae7d390" stroke-width="1"/><text x="177.5" y="172" text-anchor="middle" font-size="17" fill="#8ae7d3" font-weight="600">BackPRM</text><text x="177.5" y="115" text-anchor="middle" font-size="14" fill="#b5c2d9" font-weight="500">Forward</text><text x="177.5" y="205" text-anchor="middle" font-size="14" fill="#b5c2d9" font-weight="500">Backward</text><path d="M234 75H252Q264 75 264 87V155Q264 166 252 166H234" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M264 116H286" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M281 112l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="312" cy="116" r="21" fill="#8ae7d321"/><text x="312" y="123" text-anchor="middle" font-size="23" fill="#8ae7d3" font-weight="650">½</text><text x="312" y="155" text-anchor="middle" font-size="15.5" fill="#8ae7d3" font-weight="550">Mean</text><path d="M312 171V201Q312 214 299 214H61Q49 214 49 202V169" stroke="#8ae7d3aa" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M45 174L49 169 53 174" stroke="#8ae7d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="61" y="200" width="47" height="18" rx="1" fill="#0f1921" stroke="none" stroke-width="1"/><text x="85" y="214" text-anchor="middle" font-size="13.5" fill="#8ae7d3" font-weight="600">PPO</text></svg></span><svg class="enlarge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15.4 15.4L21 21M10 7v6M7 10h6"/></svg></button>
+  <div class="publication-text">
+   <h3 lang="en"><a href="papers/backmath.html"><strong>BackMATH</strong>: Towards Backward Reasoning for Solving Math Problems Step by Step</a></h3>
+   <ul class="work-tags" lang="en"><li>Backward Reasoning</li><li>Reward Modeling</li></ul>
+   <p class="authors"><strong>Shaowei Zhang</strong>, Deyi Xiong</p>
+   <div class="links">
+    <a class="overview" href="papers/backmath.html"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span class="lang-zh">研究介绍</span><span class="lang-en">Overview</span></a>
+    <a href="https://aclanthology.org/2025.coling-industry.40.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>PDF</a>
+    <a href="https://github.com/ShaoweiZhang0326/BackMath" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#code"/></svg><span class="lang-zh">代码与数据</span><span class="lang-en">Code & data</span></a>
+    <button class="bib" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#quote"/></svg>BibTeX</button>
+    
+  </div>
+   <pre hidden class="cite">@inproceedings{zhang-xiong-2025-backmath,
+  title = {{BackMATH}: Towards Backward Reasoning for Solving Math Problems Step by Step},
+  author = {Zhang, Shaowei and Xiong, Deyi},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics: Industry Track},
+  year = {2025},
+  pages = {466--482},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2025.coling-industry.40/}
+}</pre>
+  </div>
+ </article>
+</section>
+</main>
+<footer id="contact">
+ <div class="wrap">
+  <div class="address">
+   <h2><span class="lang-zh">联系</span><span class="lang-en">Contact</span></h2>
+   <div class="mail"><a href="mailto:swzhang@tju.edu.cn">swzhang@tju.edu.cn</a>
+   <button type="button" class="copy" data-zh-label="复制邮箱" data-en-label="Copy email"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button></div>
+  </div>
+  <div class="foot"><span>© Shaowei Zhang</span>
+   <a href="#top"><span class="lang-zh">回到顶部</span><span class="lang-en">Back to top</span></a>
+  </div>
+ </div>
+</footer>
+<dialog aria-labelledby="bib-title" class="bib-dialog">
+ <div class="diahead"><h3 id="bib-title">BibTeX <span class="bib-name"></span></h3>
+  <button type="button" class="dismiss" data-zh-label="关闭" data-en-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <pre id="citation" tabindex="0"></pre>
+ <div class="cite-actions">
+ <button type="button" class="copy button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span class="lang-zh">复制引用</span><span class="lang-en">Copy citation</span></button>
+ <a class="download-bib" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span class="lang-zh">下载 .bib</span><span class="lang-en">Save .bib</span></a>
+ </div>
+</dialog>
+<div role="status" class="toast"></div>
+<dialog id="figzoom" aria-labelledby="fig-head">
+ <div class="diahead"><h3 id="fig-head"></h3><form method="dialog"><button type="submit" class="dismiss" data-zh-label="关闭图表" data-en-label="Close figure"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M4 16L16 4" stroke="currentColor" stroke-width="1.75"/></svg></button></form></div>
+ <figure data-large="hallomtbench" data-title-zh="21 个模型的翻译幻觉率" data-title-en="Translation hallucinations across 21 models" hidden>
+ <div class="figure-zoomed"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 792" width="1080" height="1584" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>HalloMTBench · 21 个模型的翻译幻觉率</title><desc>每根柱子代表一个模型在 HalloMTBench 上的幻觉率，按从低到高排列。数值沿用原图的一位小数。 2026.emnlp-main.1546, Fig. 5.</desc><rect x="0" y="0" width="540" height="792" rx="0" fill="#101927" stroke="none" stroke-width="1"/><text x="24" y="39" text-anchor="start" font-size="19" fill="#b5c2d9" font-weight="540">模型</text><text x="516" y="39" text-anchor="end" font-size="19" fill="#a3c5ff" font-weight="540">翻译幻觉率</text><rect x="13" y="56" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="79" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">HY-MT1.5-7B</text><rect x="250" y="67" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="67" width="53.94" height="12" rx="3" fill="hsl(192,84%,71%)" stroke="none" stroke-width="1"/><text x="516" y="79" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">11.6%</text><text x="24" y="113" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3.6-Plus</text><rect x="250" y="101" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="101" width="55.80" height="12" rx="3" fill="hsl(194.05,84%,71.34%)" stroke="none" stroke-width="1"/><text x="516" y="113" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.0%</text><rect x="13" y="124" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="147" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V4-Pro</text><rect x="250" y="135" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="135" width="58.13" height="12" rx="3" fill="hsl(196.1,84%,71.68%)" stroke="none" stroke-width="1"/><text x="516" y="147" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.5%</text><text x="24" y="181" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-2.5-Flash-Think</text><rect x="250" y="169" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="169" width="59.52" height="12" rx="3" fill="hsl(198.15,84%,72.02%)" stroke="none" stroke-width="1"/><text x="516" y="181" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.8%</text><rect x="13" y="192" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="215" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-27B</text><rect x="250" y="203" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="203" width="59.52" height="12" rx="3" fill="hsl(200.2,84%,72.36%)" stroke="none" stroke-width="1"/><text x="516" y="215" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.8%</text><text x="24" y="249" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">HY-MT1.5-1.8B</text><rect x="250" y="237" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="237" width="59.98" height="12" rx="3" fill="hsl(202.25,84%,72.7%)" stroke="none" stroke-width="1"/><text x="516" y="249" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.9%</text><rect x="13" y="260" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="283" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3.5-Plus</text><rect x="250" y="271" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="271" width="61.85" height="12" rx="3" fill="hsl(204.3,84%,73.04%)" stroke="none" stroke-width="1"/><text x="516" y="283" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.3%</text><text x="24" y="317" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V4-Pro-Think</text><rect x="250" y="305" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="305" width="61.85" height="12" rx="3" fill="hsl(206.35,84%,73.38%)" stroke="none" stroke-width="1"/><text x="516" y="317" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.3%</text><rect x="13" y="328" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="351" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-2.5-Flash</text><rect x="250" y="339" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="339" width="64.17" height="12" rx="3" fill="hsl(208.4,84%,73.72%)" stroke="none" stroke-width="1"/><text x="516" y="351" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.8%</text><text x="24" y="385" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-5.4-mini</text><rect x="250" y="373" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="373" width="66.03" height="12" rx="3" fill="hsl(210.45,84%,74.06%)" stroke="none" stroke-width="1"/><text x="516" y="385" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">14.2%</text><rect x="13" y="396" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="419" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-4B</text><rect x="250" y="407" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="407" width="68.82" height="12" rx="3" fill="hsl(212.5,84%,74.4%)" stroke="none" stroke-width="1"/><text x="516" y="419" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">14.8%</text><text x="24" y="453" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-Haiku-4.5</text><rect x="250" y="441" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="441" width="73.47" height="12" rx="3" fill="hsl(214.55,84%,74.74%)" stroke="none" stroke-width="1"/><text x="516" y="453" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">15.8%</text><rect x="13" y="464" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="487" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3-32B-Think</text><rect x="250" y="475" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="475" width="73.94" height="12" rx="3" fill="hsl(216.6,84%,75.08%)" stroke="none" stroke-width="1"/><text x="516" y="487" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">15.9%</text><text x="24" y="521" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V3</text><rect x="250" y="509" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="509" width="78.12" height="12" rx="3" fill="hsl(218.65,84%,75.42%)" stroke="none" stroke-width="1"/><text x="516" y="521" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">16.8%</text><rect x="13" y="532" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="555" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-12B</text><rect x="250" y="543" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="543" width="78.58" height="12" rx="3" fill="hsl(220.7,84%,75.76%)" stroke="none" stroke-width="1"/><text x="516" y="555" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">16.9%</text><text x="24" y="589" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-3-Flash</text><rect x="250" y="577" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="577" width="86.49" height="12" rx="3" fill="hsl(222.75,84%,76.1%)" stroke="none" stroke-width="1"/><text x="516" y="589" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">18.6%</text><rect x="13" y="600" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="623" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-3-7-Sonnet</text><rect x="250" y="611" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="611" width="88.35" height="12" rx="3" fill="hsl(224.8,84%,76.44%)" stroke="none" stroke-width="1"/><text x="516" y="623" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">19.0%</text><text x="24" y="657" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-4o-mini</text><rect x="250" y="645" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="645" width="90.67" height="12" rx="3" fill="hsl(226.85,84%,76.78%)" stroke="none" stroke-width="1"/><text x="516" y="657" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">19.5%</text><rect x="13" y="668" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="691" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-4o</text><rect x="250" y="679" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="679" width="93.93" height="12" rx="3" fill="hsl(228.9,84%,77.12%)" stroke="none" stroke-width="1"/><text x="516" y="691" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">20.2%</text><text x="24" y="725" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-3.5-Sonnet</text><rect x="250" y="713" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="713" width="134.85" height="12" rx="3" fill="hsl(230.95,84%,77.46000000000001%)" stroke="none" stroke-width="1"/><text x="516" y="725" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">29.0%</text><rect x="13" y="736" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="759" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Hunyuan-MT-7B</text><rect x="250" y="747" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="747" width="185.07" height="12" rx="3" fill="hsl(233,84%,77.8%)" stroke="none" stroke-width="1"/><text x="516" y="759" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">39.8%</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 792" width="1080" height="1584" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>HalloMTBench · Translation hallucinations across 21 models</title><desc>Each bar shows the hallucination rate of one model on HalloMTBench, ordered from low to high and rounded as in the paper. 2026.emnlp-main.1546, Fig. 5.</desc><rect x="0" y="0" width="540" height="792" rx="0" fill="#101927" stroke="none" stroke-width="1"/><text x="24" y="39" text-anchor="start" font-size="19" fill="#b5c2d9" font-weight="540">Model</text><text x="516" y="39" text-anchor="end" font-size="19" fill="#a3c5ff" font-weight="540">Hallucination rate</text><rect x="13" y="56" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="79" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">HY-MT1.5-7B</text><rect x="250" y="67" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="67" width="53.94" height="12" rx="3" fill="hsl(192,84%,71%)" stroke="none" stroke-width="1"/><text x="516" y="79" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">11.6%</text><text x="24" y="113" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3.6-Plus</text><rect x="250" y="101" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="101" width="55.80" height="12" rx="3" fill="hsl(194.05,84%,71.34%)" stroke="none" stroke-width="1"/><text x="516" y="113" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.0%</text><rect x="13" y="124" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="147" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V4-Pro</text><rect x="250" y="135" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="135" width="58.13" height="12" rx="3" fill="hsl(196.1,84%,71.68%)" stroke="none" stroke-width="1"/><text x="516" y="147" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.5%</text><text x="24" y="181" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-2.5-Flash-Think</text><rect x="250" y="169" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="169" width="59.52" height="12" rx="3" fill="hsl(198.15,84%,72.02%)" stroke="none" stroke-width="1"/><text x="516" y="181" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.8%</text><rect x="13" y="192" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="215" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-27B</text><rect x="250" y="203" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="203" width="59.52" height="12" rx="3" fill="hsl(200.2,84%,72.36%)" stroke="none" stroke-width="1"/><text x="516" y="215" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.8%</text><text x="24" y="249" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">HY-MT1.5-1.8B</text><rect x="250" y="237" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="237" width="59.98" height="12" rx="3" fill="hsl(202.25,84%,72.7%)" stroke="none" stroke-width="1"/><text x="516" y="249" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">12.9%</text><rect x="13" y="260" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="283" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3.5-Plus</text><rect x="250" y="271" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="271" width="61.85" height="12" rx="3" fill="hsl(204.3,84%,73.04%)" stroke="none" stroke-width="1"/><text x="516" y="283" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.3%</text><text x="24" y="317" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V4-Pro-Think</text><rect x="250" y="305" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="305" width="61.85" height="12" rx="3" fill="hsl(206.35,84%,73.38%)" stroke="none" stroke-width="1"/><text x="516" y="317" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.3%</text><rect x="13" y="328" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="351" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-2.5-Flash</text><rect x="250" y="339" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="339" width="64.17" height="12" rx="3" fill="hsl(208.4,84%,73.72%)" stroke="none" stroke-width="1"/><text x="516" y="351" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">13.8%</text><text x="24" y="385" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-5.4-mini</text><rect x="250" y="373" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="373" width="66.03" height="12" rx="3" fill="hsl(210.45,84%,74.06%)" stroke="none" stroke-width="1"/><text x="516" y="385" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">14.2%</text><rect x="13" y="396" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="419" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-4B</text><rect x="250" y="407" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="407" width="68.82" height="12" rx="3" fill="hsl(212.5,84%,74.4%)" stroke="none" stroke-width="1"/><text x="516" y="419" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">14.8%</text><text x="24" y="453" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-Haiku-4.5</text><rect x="250" y="441" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="441" width="73.47" height="12" rx="3" fill="hsl(214.55,84%,74.74%)" stroke="none" stroke-width="1"/><text x="516" y="453" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">15.8%</text><rect x="13" y="464" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="487" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Qwen3-32B-Think</text><rect x="250" y="475" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="475" width="73.94" height="12" rx="3" fill="hsl(216.6,84%,75.08%)" stroke="none" stroke-width="1"/><text x="516" y="487" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">15.9%</text><text x="24" y="521" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">DeepSeek-V3</text><rect x="250" y="509" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="509" width="78.12" height="12" rx="3" fill="hsl(218.65,84%,75.42%)" stroke="none" stroke-width="1"/><text x="516" y="521" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">16.8%</text><rect x="13" y="532" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="555" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">TranslateGemma-12B</text><rect x="250" y="543" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="543" width="78.58" height="12" rx="3" fill="hsl(220.7,84%,75.76%)" stroke="none" stroke-width="1"/><text x="516" y="555" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">16.9%</text><text x="24" y="589" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Gemini-3-Flash</text><rect x="250" y="577" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="577" width="86.49" height="12" rx="3" fill="hsl(222.75,84%,76.1%)" stroke="none" stroke-width="1"/><text x="516" y="589" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">18.6%</text><rect x="13" y="600" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="623" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-3-7-Sonnet</text><rect x="250" y="611" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="611" width="88.35" height="12" rx="3" fill="hsl(224.8,84%,76.44%)" stroke="none" stroke-width="1"/><text x="516" y="623" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">19.0%</text><text x="24" y="657" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-4o-mini</text><rect x="250" y="645" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="645" width="90.67" height="12" rx="3" fill="hsl(226.85,84%,76.78%)" stroke="none" stroke-width="1"/><text x="516" y="657" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">19.5%</text><rect x="13" y="668" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="691" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">GPT-4o</text><rect x="250" y="679" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="679" width="93.93" height="12" rx="3" fill="hsl(228.9,84%,77.12%)" stroke="none" stroke-width="1"/><text x="516" y="691" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">20.2%</text><text x="24" y="725" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Claude-3.5-Sonnet</text><rect x="250" y="713" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="713" width="134.85" height="12" rx="3" fill="hsl(230.95,84%,77.46000000000001%)" stroke="none" stroke-width="1"/><text x="516" y="725" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">29.0%</text><rect x="13" y="736" width="514" height="34" rx="5" fill="#ffffff06" stroke="none" stroke-width="1"/><text x="24" y="759" text-anchor="start" font-size="18" fill="#f4f6ff" font-weight="460">Hunyuan-MT-7B</text><rect x="250" y="747" width="186" height="12" rx="3" fill="#263247" stroke="none" stroke-width="1"/><rect x="250" y="747" width="185.07" height="12" rx="3" fill="hsl(233,84%,77.8%)" stroke="none" stroke-width="1"/><text x="516" y="759" text-anchor="end" font-size="18" fill="#f4f6ff" font-weight="540">39.8%</text></svg></span></div>
+ <figcaption><span class="lang-zh">每根柱子代表一个模型在 HalloMTBench 上的幻觉率，按从低到高排列。数值沿用原图的一位小数。</span><span class="lang-en">Each bar shows the hallucination rate of one model on HalloMTBench, ordered from low to high and rounded as in the paper.</span><div class="figure-original">HalloMTBench · <a class="figure-source" target="_blank" rel="noopener" href="https://aclanthology.org/2026.emnlp-main.1546.pdf#page=7"><span class="lang-zh">据原文图 5 重绘</span><span class="lang-en">Adapted from Figure 5</span></a></div></figcaption>
+ </figure><figure data-large="debate4math" data-title-zh="从逐步辩论到模型训练" data-title-en="From debate to model training" hidden>
+ <div class="figure-zoomed"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · 从逐步辩论到模型训练</title><desc>两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">FMAD  ·  标注推理步骤</text><rect x="22" y="70" width="115" height="74" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="79.5" y="113.365" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">推理步骤</text><path d="M137 107H162" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M157 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(193 78) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(193 136) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="262" y="84" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="500">辩手 A</text><text x="262" y="142" text-anchor="middle" font-size="18" fill="#ffc594" font-weight="500">辩手 B</text><path d="M242 97V118M238 102L242 97 246 102M238 113L242 118 246 113" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M304 78H313Q325 78 325 90V124Q325 136 313 136H304" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M325 107H356" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M351 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="361" y="65" width="157" height="84" rx="12" fill="#e2b7ff0e" stroke="#e2b7ff88" stroke-width="1"/><g transform="translate(440 94) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="440" y="132" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="540">评判与标注</text><path d="M440 149V170Q440 180 430 180H269V201" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 196l4 5 4-5" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="95" y="207" width="350" height="48" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="270" y="237.03" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="600">MMATH-Data  ·  46,290 个步骤</text><path d="M269 255V276" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 271l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="302" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">MRM  ·  训练多智能体奖励模型</text><rect x="22" y="323" width="496" height="101" rx="14" fill="#e2b7ff08" stroke="#e2b7ff47" stroke-width="1"/><g transform="translate(66 375) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#e2b7ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#e2b7ff"/><circle cx="-15" cy="10" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="-16" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="0" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="16" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="-9" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="9" r="3.1" fill="#e2b7ff"/></g><text x="164" y="371" text-anchor="middle" font-size="17" fill="#f4f6ff" font-weight="500">辩手 A / B</text><text x="164" y="395" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">辩论记录</text><path d="M100 375H113" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M108 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M217 375H246" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M241 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(285 365) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="285" y="405" text-anchor="middle" font-size="17" fill="#e2b7ff" font-weight="500">评判</text><path d="M318 375H357" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M352 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="434" y="371" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="620">逐步奖励</text><text x="434" y="397" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">置信度</text><path d="M269 425V446" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 441l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="476" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">PPO  ·  更新解题模型</text><rect x="22" y="503" width="136" height="60" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="90" y="539.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">基础模型</text><path d="M158 533H192" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M187 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="198" y="503" width="118" height="60" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="257" y="539.7" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="600">PPO</text><path d="M316 533H346" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M341 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="352" y="503" width="166" height="60" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="435" y="539.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">MMATH-LLM</text><path d="M435 563V592Q435 602 425 602H266Q257 602 257 593V570" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M253 575L257 570 261 575" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="292" y="582" width="115" height="35" rx="6" fill="#131521" stroke="none" stroke-width="1"/><text x="349" y="606" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="520">MRM 评分</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>Debate4MATH · From debate to model training</title><desc>Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward. 2025.findings-acl.862, Fig. 2.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#151421" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">FMAD  ·  Annotate each step</text><rect x="22" y="70" width="115" height="74" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="79.5" y="113.365" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">Step</text><path d="M137 107H162" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M157 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(193 78) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#a3c5ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#a3c5ff10"/><path d="M-5 -1L-1 3 5 -4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g transform="translate(193 136) scale(1)"><path d="M-10 -10H9Q13 -10 13 -6V4Q13 8 9 8H0L-6 13V8H-10Q-13 8 -13 4V-6Q-13 -10 -10 -10Z" stroke="#ffc594" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="#ffc59410"/><path d="M-4 -5L4 3M-4 3L4 -5" stroke="#ffc594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text x="262" y="84" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="500">Agent A</text><text x="262" y="142" text-anchor="middle" font-size="18" fill="#ffc594" font-weight="500">Agent B</text><path d="M242 97V118M238 102L242 97 246 102M238 113L242 118 246 113" stroke="#b5c2d9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M304 78H313Q325 78 325 90V124Q325 136 313 136H304" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M325 107H356" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M351 103l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="361" y="65" width="157" height="84" rx="12" fill="#e2b7ff0e" stroke="#e2b7ff88" stroke-width="1"/><g transform="translate(440 94) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="440" y="132" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="540">Judge &amp; label</text><path d="M440 149V170Q440 180 430 180H269V201" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 196l4 5 4-5" stroke="#e2b7ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="95" y="207" width="350" height="48" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="270" y="237.03" text-anchor="middle" font-size="18" fill="#e2b7ff" font-weight="600">MMATH-Data  ·  46,290 steps</text><path d="M269 255V276" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 271l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="302" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">MRM  ·  Train the reward model</text><rect x="22" y="323" width="496" height="101" rx="14" fill="#e2b7ff08" stroke="#e2b7ff47" stroke-width="1"/><g transform="translate(66 375) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#e2b7ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#e2b7ff"/><circle cx="-15" cy="10" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="-16" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="0" r="3.1" fill="#e2b7ff"/><circle cx="0" cy="16" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="-9" r="3.1" fill="#e2b7ff"/><circle cx="15" cy="9" r="3.1" fill="#e2b7ff"/></g><text x="164" y="371" text-anchor="middle" font-size="17" fill="#f4f6ff" font-weight="500">Agents A/B</text><text x="164" y="395" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Debate log</text><path d="M100 375H113" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M108 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M217 375H246" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M241 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g transform="translate(285 365) scale(1)"><path d="M0 -16V15M-10 16H10M-16 -9H16M-13 -8L-20 5H-6L-13 -8M13 -8L6 5H20L13 -8" stroke="#e2b7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-20 5q7 10 14 0M6 5q7 10 14 0" stroke="#e2b7ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="#e2b7ff33"/><circle cx="0" cy="-9" r="3" fill="#e2b7ff"/></g><text x="285" y="405" text-anchor="middle" font-size="17" fill="#e2b7ff" font-weight="500">Judge</text><path d="M318 375H357" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M352 371l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="434" y="371" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="620">Step reward</text><text x="434" y="397" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Confidence</text><path d="M269 425V446" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M265 441l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="22" y="476" text-anchor="start" font-size="20" fill="#e2b7ff" font-weight="600">PPO  ·  Update the math model</text><rect x="22" y="503" width="136" height="60" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="90" y="539.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Base model</text><path d="M158 533H192" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M187 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="198" y="503" width="118" height="60" rx="9" fill="#e2b7ff11" stroke="#e2b7ff85" stroke-width="1.25"/><text x="257" y="539.7" text-anchor="middle" font-size="20" fill="#e2b7ff" font-weight="600">PPO</text><path d="M316 533H346" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M341 529l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="352" y="503" width="166" height="60" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="435" y="539.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">MMATH-LLM</text><path d="M435 563V592Q435 602 425 602H266Q257 602 257 593V570" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M253 575L257 570 261 575" stroke="#e2b7ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="292" y="582" width="115" height="35" rx="6" fill="#131521" stroke="none" stroke-width="1"/><text x="349" y="606" text-anchor="middle" font-size="16" fill="#e2b7ff" font-weight="520">MRM score</text></svg></span></div>
+ <figcaption><span class="lang-zh">两个智能体围绕同一推理步骤展开辩论。评判模型根据双方论据给出置信度，作为逐步奖励。</span><span class="lang-en">Two agents debate the same reasoning step. A judge weighs the arguments and assigns a confidence score that serves as the step reward.</span><div class="figure-original">Debate4MATH · <a class="figure-source" target="_blank" rel="noopener" href="https://aclanthology.org/2025.findings-acl.862.pdf#page=4"><span class="lang-zh">据原文图 2 重绘</span><span class="lang-en">Adapted from Figure 2</span></a></div></figcaption>
+ </figure><figure data-large="backmath" data-title-zh="正向与反向推理的联合训练" data-title-en="Training in both directions" hidden>
+ <div class="figure-zoomed"><span class="lang-zh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>BackMATH · 正向与反向推理的联合训练</title><desc>PRM 评估正向解题步骤，BackPRM 评估反向问题及其推导。两项分数取平均，反馈给 PPO 更新模型。 2025.coling-industry.40, Fig. 3.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#0f1921" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">SFT  ·  用成对问题微调</text><rect x="22" y="60" width="128" height="56" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="86" y="94.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">正向问题</text><rect x="183" y="60" width="133" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="249.5" y="94.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">反向问题</text><path d="M158 88H175M163 84L158 88 163 92M170 84L175 88 170 92" stroke="#b5c2d9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M316 88H348" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M343 84l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="355" y="60" width="163" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="436.5" y="94.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">微调后模型</text><text x="22" y="167" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">训练两种过程奖励模型</text><rect x="22" y="194" width="206" height="51" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="125" y="225.53" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">过程监督数据</text><rect x="312" y="194" width="206" height="51" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="415" y="225.53" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">反向推理与过程数据</text><path d="M125 245V270" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M121 265l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M415 245V270" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M411 265l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="22" y="276" width="206" height="100" rx="12" fill="#a3c5ff0d" stroke="#a3c5ff95" stroke-width="1"/><rect x="312" y="276" width="206" height="100" rx="12" fill="#8ae7d30d" stroke="#8ae7d395" stroke-width="1"/><g transform="translate(53 310) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#a3c5ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#a3c5ff"/><circle cx="-15" cy="10" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="-16" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="0" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="16" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="-9" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="9" r="3.1" fill="#a3c5ff"/></g><g transform="translate(344 310) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#8ae7d3b3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#8ae7d3"/><circle cx="-15" cy="10" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="-16" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="0" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="16" r="3.1" fill="#8ae7d3"/><circle cx="15" cy="-9" r="3.1" fill="#8ae7d3"/><circle cx="15" cy="9" r="3.1" fill="#8ae7d3"/></g><text x="138" y="318" text-anchor="middle" font-size="23" fill="#a3c5ff" font-weight="620">PRM</text><text x="430" y="318" text-anchor="middle" font-size="22" fill="#8ae7d3" font-weight="620">BackPRM</text><text x="125" y="356" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">检查正向步骤</text><text x="415" y="356" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">检查反向问题与推导</text><text x="22" y="421" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">PPO  ·  合并奖励并更新模型</text><rect x="22" y="446" width="145" height="54" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="94.5" y="479.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">正向评分</text><rect x="373" y="446" width="145" height="54" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="445.5" y="479.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">反向评分</text><path d="M167 473H213" stroke="#a3c5ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M208 469l5 4-5 4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M373 473H327M332 469L327 473 332 477" stroke="#8ae7d3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="190" y="459" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">½</text><text x="350" y="459" text-anchor="middle" font-size="19" fill="#8ae7d3" font-weight="600">½</text><rect x="219" y="446" width="102" height="54" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="270" y="479.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">总奖励</text><path d="M270 500V531" stroke="#8ae7d3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M266 526l4 5 4-5" stroke="#8ae7d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="22" y="537" width="146" height="56" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="95" y="571.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">数据增强</text><path d="M168 565H213" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M208 561l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="219" y="537" width="102" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="270" y="571.7" text-anchor="middle" font-size="20" fill="#8ae7d3" font-weight="600">PPO</text><path d="M321 565H348" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M343 561l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="354" y="537" width="164" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="436" y="570.695" text-anchor="middle" font-size="17" fill="#8ae7d3" font-weight="600">BackMATH-LLM</text></svg></span><span class="lang-en"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 630" width="1080" height="1260" font-family="Inter, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif" role="img"><title>BackMATH · Training in both directions</title><desc>PRM scores forward steps. BackPRM evaluates the reverse problem and its solution. PPO uses the mean of the two scores to update the model. 2025.coling-industry.40, Fig. 3.</desc><rect x="0" y="0" width="540" height="630" rx="0" fill="#0f1921" stroke="none" stroke-width="1"/><text x="22" y="35" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">SFT  ·  Fine-tune on paired problems</text><rect x="22" y="60" width="128" height="56" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="86" y="94.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Forward</text><rect x="183" y="60" width="133" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="249.5" y="94.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">Backward</text><path d="M158 88H175M163 84L158 88 163 92M170 84L175 88 170 92" stroke="#b5c2d9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M316 88H348" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M343 84l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="355" y="60" width="163" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="436.5" y="94.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">SFT model</text><text x="22" y="167" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">Train two process reward models</text><rect x="22" y="194" width="206" height="51" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="125" y="225.53" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Process labels</text><rect x="312" y="194" width="206" height="51" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="415" y="225.53" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">Reverse + step data</text><path d="M125 245V270" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M121 265l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M415 245V270" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M411 265l4 5 4-5" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="22" y="276" width="206" height="100" rx="12" fill="#a3c5ff0d" stroke="#a3c5ff95" stroke-width="1"/><rect x="312" y="276" width="206" height="100" rx="12" fill="#8ae7d30d" stroke="#8ae7d395" stroke-width="1"/><g transform="translate(53 310) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#a3c5ffb3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#a3c5ff"/><circle cx="-15" cy="10" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="-16" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="0" r="3.1" fill="#a3c5ff"/><circle cx="0" cy="16" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="-9" r="3.1" fill="#a3c5ff"/><circle cx="15" cy="9" r="3.1" fill="#a3c5ff"/></g><g transform="translate(344 310) scale(1)"><path d="M-15 -10L0 -16 15 -9 0 0 -15 -10 0 16 15 9 0 0 -15 10 0 16M0 -16L-15 10M0 -16L15 9M0 16L15 -9" stroke="#8ae7d3b3" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="-15" cy="-10" r="3.1" fill="#8ae7d3"/><circle cx="-15" cy="10" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="-16" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="0" r="3.1" fill="#8ae7d3"/><circle cx="0" cy="16" r="3.1" fill="#8ae7d3"/><circle cx="15" cy="-9" r="3.1" fill="#8ae7d3"/><circle cx="15" cy="9" r="3.1" fill="#8ae7d3"/></g><text x="138" y="318" text-anchor="middle" font-size="23" fill="#a3c5ff" font-weight="620">PRM</text><text x="430" y="318" text-anchor="middle" font-size="22" fill="#8ae7d3" font-weight="620">BackPRM</text><text x="125" y="356" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Forward steps</text><text x="415" y="356" text-anchor="middle" font-size="17" fill="#b5c2d9" font-weight="500">Reverse task &amp; steps</text><text x="22" y="421" text-anchor="start" font-size="20" fill="#8ae7d3" font-weight="600">PPO  ·  Combine rewards and update</text><rect x="22" y="446" width="145" height="54" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="94.5" y="479.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Forward</text><rect x="373" y="446" width="145" height="54" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="445.5" y="479.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">Backward</text><path d="M167 473H213" stroke="#a3c5ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M208 469l5 4-5 4" stroke="#a3c5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M373 473H327M332 469L327 473 332 477" stroke="#8ae7d3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="190" y="459" text-anchor="middle" font-size="19" fill="#a3c5ff" font-weight="600">½</text><text x="350" y="459" text-anchor="middle" font-size="19" fill="#8ae7d3" font-weight="600">½</text><rect x="219" y="446" width="102" height="54" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="270" y="479.03" text-anchor="middle" font-size="18" fill="#8ae7d3" font-weight="600">Reward</text><path d="M270 500V531" stroke="#8ae7d3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M266 526l4 5 4-5" stroke="#8ae7d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="22" y="537" width="146" height="56" rx="9" fill="#a3c5ff11" stroke="#a3c5ff85" stroke-width="1.25"/><text x="95" y="571.03" text-anchor="middle" font-size="18" fill="#a3c5ff" font-weight="600">Augment</text><path d="M168 565H213" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M208 561l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="219" y="537" width="102" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="270" y="571.7" text-anchor="middle" font-size="20" fill="#8ae7d3" font-weight="600">PPO</text><path d="M321 565H348" stroke="#788ba7" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M343 561l5 4-5 4" stroke="#788ba7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="354" y="537" width="164" height="56" rx="9" fill="#8ae7d311" stroke="#8ae7d385" stroke-width="1.25"/><text x="436" y="570.695" text-anchor="middle" font-size="17" fill="#8ae7d3" font-weight="600">BackMATH-LLM</text></svg></span></div>
+ <figcaption><span class="lang-zh">PRM 评估正向解题步骤，BackPRM 评估反向问题及其推导。两项分数取平均，反馈给 PPO 更新模型。</span><span class="lang-en">PRM scores forward steps. BackPRM evaluates the reverse problem and its solution. PPO uses the mean of the two scores to update the model.</span><div class="figure-original">BackMATH · <a class="figure-source" target="_blank" rel="noopener" href="https://aclanthology.org/2025.coling-industry.40.pdf#page=4"><span class="lang-zh">据原文图 3 重绘</span><span class="lang-en">Adapted from Figure 3</span></a></div></figcaption>
+ </figure>
+ </dialog>
+<script>
+// A sparse star field spans the full window behind the animated orbit.
+(()=>{
+ const canvas=document.querySelector('#sky');
+ const ctx=canvas.getContext('2d');
+ function fill(){
+   const w=canvas.clientWidth,h=canvas.clientHeight,p=Math.min(window.devicePixelRatio||1,2);
+   if(!w||!h)return;
+   canvas.width=w*p;canvas.height=h*p;ctx.scale(p,p);
+   let seed=21633;
+   function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+   ctx.fillStyle='#c1cfff';
+   for(let i=0;i<Math.min(1550,w*h/1260);i++){
+    const x=rand()*w,y=rand()*h,light=rand()**3;
+    ctx.globalAlpha=.09+.58*light;
+    ctx.beginPath();ctx.arc(x,y,.22+.65*rand(),0,2*Math.PI);ctx.fill();
+    if(light>.987){
+      ctx.globalAlpha=.2;ctx.fillRect(x-.3,y-3.15,.6,6.3);ctx.fillRect(x-2.85,y-.3,5.7,.6);
+    }
+   }
+ }
+ new ResizeObserver(fill).observe(canvas);fill();
+})();
+
+(()=>{
+ const $ = sel => document.querySelector(sel);
+ const $$ = sel => Array.from(document.querySelectorAll(sel));
+ const language = $('.lang'), nav = $('nav');
+ const header=$('.bar'),article=!!document.body.dataset.paper;
+ const isEnglish = () => document.documentElement.lang === 'en';
+ function setLanguage(lang){
+  const english=lang==='en';
+  document.documentElement.lang=english?'en':'zh-CN';
+  document.title=english?document.body.dataset.en:document.body.dataset.zh;
+  language.setAttribute('aria-label',english?'切换至中文':'Switch to English');
+  nav.setAttribute('aria-label',article?(english?'Article sections':'文章目录'):(english?'Main navigation':'主导航'));
+  $$('[data-en-label]').forEach(item=>item.setAttribute('aria-label',english?item.dataset.enLabel:item.dataset.zhLabel));
+  try{localStorage.setItem('portfolio.lang',lang)}catch{}
+ }
+ let lang='zh-CN';
+ try{lang=localStorage.getItem('portfolio.lang')||lang}catch{}
+ setLanguage(lang);
+ const navlinks=Array.from(nav.querySelectorAll('a[href^="#"]'));
+ const targets=navlinks.map(a=>document.getElementById(a.hash.slice(1)));
+ let previous,scheduled=false;
+ function active(){
+  scheduled=false;
+  const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+  header.classList.toggle('compact',scrollY>18);
+  let index=article?-1:0;
+  if(bottom)index=navlinks.length-1;
+  else if(article){
+    const edge=Math.max(125,Math.min(innerHeight*.32,195));
+    targets.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=edge)index=i});
+  }else if($('#research').getBoundingClientRect().top<=innerHeight*.45)index=1;
+  if(index===previous)return;
+  previous=index;
+  navlinks.forEach((link,i)=>i===index?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+ }
+ function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(active)}}
+ document.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue);
+ active();
+
+ // Anchor the nearest visible block, since line wrapping changes with language.
+ const blocks=document.querySelectorAll(article?'#main .words, #cover, .story h2, .story section p, .example, .plot, .reference h3, .endnote':'#research, #papers, .entry .meta, .paper-figure, .entry h3, .entry .authors, .entry .links, .address');
+ function switchLanguage(next){
+   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+   const line=header.getBoundingClientRect().bottom+18;
+   let anchor,offset;
+   if(!atEnd&&scrollY>25){
+    for(const node of blocks){
+      const rect=node.getBoundingClientRect();
+      if(rect.bottom<line||rect.top>=innerHeight)continue;
+      if(!anchor||Math.abs(rect.top-line)<Math.abs(offset-line)){anchor=node;offset=rect.top}
+    }
+   }
+   setLanguage(next);
+   authorButton();
+   if(atEnd)window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});
+   else if(anchor)window.scrollBy({top:anchor.getBoundingClientRect().top-offset,behavior:'instant'});
+   queue();
+ }
+ language.addEventListener('click',()=>switchLanguage(isEnglish()?'zh-CN':'en'));
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted){
+    try{
+      const value=localStorage.getItem('portfolio.lang');
+      if(value&&document.documentElement.lang!==value)switchLanguage(value);
+    }catch{}
+  }
+  queue();
+ });
+
+ const more=$('.more'), rest=$('.rest-authors');
+ function authorButton(){
+  if(!more||!rest)return;
+  more.textContent=rest.hidden?(isEnglish()?', et al.':' 等 16 位作者'):(isEnglish()?'Show fewer':'收起');
+  more.setAttribute('aria-expanded',String(!rest.hidden));
+ }
+ more?.addEventListener('click',()=>{rest.hidden=!rest.hidden;authorButton();queue()});
+ authorButton();
+ const modal=$('.bib-dialog'),citation=$('#citation'),save=$('.download-bib');
+ // These controls are repeated for each paper. Name the target explicitly
+ // for readers navigating by link or button.
+ function nameActions(){
+  for(const row of document.querySelectorAll('.entry')){
+   const title=row.querySelector('h3 strong')?.textContent;
+   if(!title)continue;
+   row.querySelectorAll('.links a,.links button').forEach(action=>{
+    const label=action.querySelector(isEnglish()?'.lang-en':'.lang-zh')?.textContent||action.textContent.trim();
+    action.setAttribute('aria-label',label+' · '+title);
+   });
+  }
+ }
+ nameActions();
+ language.addEventListener('click',nameActions);
+ window.addEventListener('pageshow',nameActions);
+ $$('.bib').forEach(b=>b.addEventListener('click',()=>{
+  const source=b.closest('.entry')||document;
+  const name=source.querySelector('h3 strong')?.textContent||$('h1').textContent;
+  $('.bib-name').textContent=name;
+  citation.textContent=source.querySelector('.cite').textContent.trim();
+  save.href='data:application/x-bibtex;charset=utf-8,'+encodeURIComponent(citation.textContent+'\n');
+  save.download=name+'.bib';
+  modal.showModal();citation.scrollTop=0;
+ }));
+ modal.querySelector('.dismiss').addEventListener('click',()=>modal.close());
+ modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+ const toast=$('.toast');
+ let notice;
+ $$('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const el=b.closest('dialog')?citation:$('.address a');
+  let ok=false;
+  try {await navigator.clipboard.writeText(el.textContent);ok=true}
+  catch {
+   const range=document.createRange();range.selectNodeContents(el);
+   const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+   try{ok=document.execCommand('copy')}catch{}
+   if(ok)selection.removeAllRanges();
+  }
+  const icon=b.querySelector('use');
+  if(ok){icon.setAttribute('href','#check');setTimeout(()=>icon.setAttribute('href','#copy'),1800)}
+  const parent=b.closest('dialog')||document.body;
+  parent.append(toast);toast.textContent=ok?(isEnglish()?'Copied':'已复制'):(isEnglish()?'Text selected. Copy manually.':'已选中文本，请手动复制');
+  clearTimeout(notice);notice=setTimeout(()=>toast.textContent='',2200);
+ }));
+})();
+
+(()=>{
+ const q=selector=>document.querySelector(selector);
+ const en=()=>document.documentElement.lang==='en';
+ const canvas=q('#particles'),c=canvas.getContext('2d',{alpha:true}), pause=q('.motion');
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ let playing=!reduce.matches, visible=true, frame=0, raf=0, last=0, next=0;
+ try{if(sessionStorage.getItem('portfolio.paused')==='1')playing=false}catch{}
+ let tx=0,ty=0,rx=0,ry=0;
+ const {cos,sin,PI,sqrt,pow,min,max,exp,round}=Math, tau=PI*2;
+ let seed=2398491;
+ function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ function bell(){return (rand()+rand()+rand()+rand()-2)*1.7}
+ const sky=Array.from({length:520},()=>[bell()*190,bell()*148,rand()*.96+.24,rand()*6.28]);
+ const dust=[[],[]],lines=[[],[]];
+ const palette=[['#285be8','#5281ff','#70a3ff','#b1ebff','#e3f6ff'],['#7331d8','#9858ff','#b07cff','#d9b5ff','#f6e7ff']];
+ // Each band is a closed ribbon with a rotating cross-section. Perspective
+ // and the depth of its particles change together as the pointer moves.
+ function pos(a,t,s,thick){
+   const cs=cos(t),sn=sin(t), k=t*2+a*1.7;
+   const r=212+15*sin(3*t+a*.6)+s*(25+24*sin(k))+thick;
+   const x=r*cs, y=r*sn, z=19*sin(t*3+a*2.5)+s*(26+29*cos(k))+thick*.65;
+   const tilt=a===0?1.13:1.07, tilt2=a===0?-.58:.67;
+   const b=y*cos(tilt)-z*sin(tilt);
+   return [x*cos(tilt2)-b*sin(tilt2),x*sin(tilt2)+b*cos(tilt2),y*sin(tilt)+z*cos(tilt)];
+ }
+ for(let a=0;a<2;a++){
+   for(let k=0;k<24;k++){
+     let points=[];
+     for(let j=0;j<=148;j++){points.push(pos(a,tau*j/148,k/11.5-1,0))}
+     lines[a].push(points);
+   }
+   for(let n=0;n<10500;n++){
+     const t=rand()*tau,s=rand()*2-1,cloud=rand();
+     const spread=cloud<.72?2.4:(cloud<.95?12:38), dot=pos(a,t,s,bell()*spread);
+     dot[2]+=bell()*spread*.7;
+     const m=rand();
+     dot.push((.4+rand()**2*1.26)*(cloud>.96?.72:1),min(4,Math.floor(m*m*5)),rand()*tau);
+     dot.push(cos(dot[5]));dot[5]=sin(dot[5]);
+     dust[a].push(dot);
+   }
+   dust[a].sort((u,v)=>u[4]-v[4]);
+ }
+ const beacon=document.createElement('canvas');beacon.width=beacon.height=192;
+ const b=beacon.getContext('2d'), gradient=b.createRadialGradient(96,96,0,96,96,96);
+ for(const [k,color] of [[0,'#fff'],[.06,'#ffffff'],[.11,'#ffeeff'],[.16,'#cac9ffcc'],[.27,'#a399ff77'],[.56,'#744fff2e'],[1,'#5036ff00']])gradient.addColorStop(k,color);
+ b.fillStyle=gradient;b.fillRect(0,0,192,192);
+ // Prepare the stellar halo and diffraction spikes once, at high resolution.
+ function glow(color){
+   const tile=document.createElement('canvas');tile.width=tile.height=96;
+   const ctx=tile.getContext('2d'),g=ctx.createRadialGradient(48,48,0,48,48,48);
+   g.addColorStop(0,color);g.addColorStop(.35,color+'73');g.addColorStop(1,color+'00');
+   ctx.fillStyle=g;ctx.fillRect(0,0,96,96);
+   return tile;
+ }
+ const halos=[glow('#2763fc'),glow('#8c42fc')];
+ const flare=document.createElement('canvas');flare.width=flare.height=640;
+ const fl=flare.getContext('2d');
+ fl.translate(320,320);fl.scale(2,2);fl.globalCompositeOperation='lighter';
+ function ray(angle,length,width,power){
+   fl.save();fl.rotate(angle);fl.scale(length,width);
+   const g=fl.createRadialGradient(0,0,0,0,0,1);
+   for (const [n,col] of [[0,'#ffffff'],[.16,'#cee6ffdb'],[.42,'#a8c4ff70'],[.72,'#7379ff29'],[1,'#7d80ff00']])g.addColorStop(n,col);
+   fl.fillStyle=g;fl.globalAlpha=power;fl.fillRect(-1,-1,2,2);fl.restore();
+ }
+ ray(0,155,3.3,.32);ray(0,156,.92,1);
+ ray(PI/2,85,2,.32);ray(PI/2,86,1.15,.93);
+ ray(PI/4,40,1.5,.52);ray(-PI/4,40,1.5,.52);
+ // Bright knots follow the same spatial curves as the dust. A projected
+ // tapered wake curves through the ribbon and fades at its far end.
+ const tracks=[[[.4,-.57,.42],[3.27,.76,.35]],[[1.6,.55,.36],[4.78,-.65,.46]]];
+ const trail=new Float32Array(3*29);
+ function streak(a,head,s,direction,project){
+   const count=28;
+   for(let i=0;i<=count;i++){
+     const u=i/count, p=pos(a,head-direction*.69*u,s,0);
+     project(p,trail,3*i);
+   }
+   const x=trail[0],y=trail[1],f=trail[2],r=20*f;
+   const gradient=c.createLinearGradient(x,y,trail[count*3],trail[count*3+1]);
+   const hue=palette[a][2];
+   gradient.addColorStop(0,'#ffffff');gradient.addColorStop(.15,palette[a][3]+'e8');
+   gradient.addColorStop(.52,hue+'8a');gradient.addColorStop(1,hue+'00');
+   c.beginPath();c.moveTo(x,y);
+   for(let i=1;i<=count;i++)c.lineTo(trail[3*i],trail[3*i+1]);
+   c.strokeStyle=gradient;
+   c.lineWidth=5*f;c.globalAlpha=.11;c.stroke();
+   c.lineWidth=1.16*f;c.globalAlpha=.86;c.stroke();
+   c.globalAlpha=.66;c.drawImage(halos[a],x-r*1.3,y-r*1.3,2.6*r,2.6*r);
+   c.globalAlpha=1;c.drawImage(beacon,x-r,y-r,2*r,2*r);
+   c.globalAlpha=.85;c.drawImage(flare,x-r*1.1,y-r*1.1,r*2.2,r*2.2);
+ }
+ function paint(time){
+   const w=canvas.width,h=canvas.height,unit=min(w/640,h/530);
+   c.setTransform(unit,0,0,unit,w/2,h/2);
+   c.clearRect(-w/unit,-h/unit,w*2/unit,h*2/unit);
+   c.globalCompositeOperation='source-over';c.fillStyle='#cbd8ff';
+   for(const [x,y,size,phase] of sky){
+     c.globalAlpha=.34+.19*cos(phase+time*.72);
+     c.fillRect(x+rx*20,y+ry*20,size,size);
+   }
+   c.globalAlpha=1;
+   c.globalCompositeOperation='lighter';
+   const twinkleSin=.15*sin(time*1.3),twinkleCos=.15*cos(time*1.3);
+   for(let a=0;a<2;a++){
+     const direction=a?1:-1;
+     const yaw=rx+sin(time*.26+a)*.19,pitch=ry+.13*sin(time*.46+a*3),tilt=direction*.107*sin(time*.31);
+     const cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch),ct=cos(tilt),st=sin(tilt);
+     const xx=cy*ct-sy*sp*st,xy=-cp*st,xz=sy*ct+cy*sp*st;
+     const yx=cy*st+sy*sp*ct,yy=cp*ct,yz=sy*st-cy*sp*ct;
+     const zx=-sy*cp,zy=sp,zz=cy*cp;
+     function project(p,out,i){
+       const x=p[0],y=p[1],z=p[2],f=970/(970-(zx*x+zy*y+zz*z));
+       out[i]=(xx*x+xy*y+xz*z)*f;out[i+1]=(yx*x+yy*y+yz*z)*f;out[i+2]=f;
+     }
+     // Distant parts of each band have a cooler, fainter glow.
+     for(let j=0;j<44;j++){
+       const p=lines[a][11][round(j*148/44)];
+       project(p,trail,0);
+       const f=trail[2],r=f*51;
+       c.globalAlpha=.034*f*(1+.43*cos(3*tau*j/44-direction*time*.52));
+       c.drawImage(halos[a],trail[0]-r,trail[1]-r,2*r,2*r);
+     }
+     c.strokeStyle=palette[a][2];
+     c.lineWidth=.57;
+     for(let i=0;i<lines[a].length;i++){
+       let dots=lines[a][i];
+       c.beginPath();c.globalAlpha=i%5===0?.31:.13;
+       for(let j=0;j<dots.length;j++){
+         const p=dots[j],x=p[0],y=p[1],z=p[2],f=970/(970-(zx*x+zy*y+zz*z));
+         c.lineTo((xx*x+xy*y+xz*z)*f,(yx*x+yy*y+yz*z)*f);
+       }
+       c.stroke();
+     }
+     let shade=-1;
+     const pts=dust[a];
+     for(let j=0;j<pts.length;j++){
+        const p=pts[j],x=p[0],y=p[1],z=p[2],depth=zx*x+zy*y+zz*z,f=970/(970-depth);
+        const px=(xx*x+xy*y+xz*z)*f,py=(yx*x+yy*y+yz*z)*f;
+        if(p[4]!==shade){shade=p[4];c.fillStyle=palette[a][shade]}
+        const size=p[3]*f*(shade===4?1.22:1);
+        c.globalAlpha=min(1,max(0,.49+.00142*depth+p[5]*twinkleCos+p[6]*twinkleSin));
+        c.fillRect(px,py,size,size);
+     }
+     for(const [phase,s,speed] of tracks[a])streak(a,phase+time*speed*direction,s,direction,project);
+     c.globalAlpha=.96;
+     for(let i=0;i<7;i++){
+       const p=pos(a,time*.28*direction+i*2.398,cos(2.398*i),0),x=p[0],y=p[1],z=p[2],f=970/(970-(zx*x+zy*y+zz*z));
+       const r=(i%3===0?14:8)*f;
+       c.drawImage(beacon,(xx*x+xy*y+xz*z)*f-r,(yx*x+yy*y+yz*z)*f-r,r*2,r*2);
+     }
+   }
+   const k=80+4*sin(time*1.45);
+   c.globalAlpha=1;
+   c.drawImage(beacon,-k,-k,k*2,k*2);
+   c.globalAlpha=.84+.11*sin(time*1.45);
+   c.drawImage(flare,-160,-160,320,320);
+   c.globalAlpha=.55;c.fillStyle='#e3dfff';
+   for(let i=0;i<145;i++){
+     const t=2.39996*i+time*.13,r=14+sqrt(i)*3.4;
+     c.fillRect(cos(t)*r,sin(t)*r,.85,.85);
+   }
+   c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ }
+ function animate(now){
+   raf=0;if(!playing||!visible||document.hidden)return;
+   if(now+.5>=next){
+    const dt=min(max(0,(now-last)/1000),.067);
+    frame+=dt;last=now;
+    const step=1000/30;next+=step;
+    if(next<=now)next=now+step;
+    const ease=1-exp(-3.9*dt);
+    rx+=(tx-rx)*ease;ry+=(ty-ry)*ease;
+    paint(frame);
+   }
+   raf=requestAnimationFrame(animate);
+ }
+ function wake(){
+   if(raf)cancelAnimationFrame(raf);raf=0;
+   if(playing&&visible&&!document.hidden){next=last=performance.now();raf=requestAnimationFrame(animate)}
+ }
+ function update(){
+   const label=playing?(en()?'Pause animation':'暂停动画'):(en()?'Play animation':'播放动画');
+   pause.setAttribute('aria-label',label);pause.title=label;pause.classList.toggle('paused',!playing);wake();
+ }
+ const resize=()=>{
+   const dpr=min(2,devicePixelRatio||1);
+   const width=round(canvas.clientWidth*dpr),height=round(canvas.clientHeight*dpr);
+   if(width===canvas.width&&height===canvas.height)return;
+   canvas.width=width;canvas.height=height;
+   if(canvas.width&&canvas.height)paint(frame);
+ };
+ new ResizeObserver(resize).observe(canvas);
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;wake()}).observe(canvas);
+ document.addEventListener('visibilitychange',wake);
+ canvas.addEventListener('pointermove',e=>{
+  if(!playing||e.pointerType==='touch')return;
+  const rect=canvas.getBoundingClientRect();tx=((e.clientX-rect.left)/rect.width-.5)*.93;ty=((e.clientY-rect.top)/rect.height-.5)*-.64;
+ });
+ canvas.addEventListener('pointerleave',()=>tx=ty=0);
+ reduce.addEventListener('change',e=>{playing=!e.matches;try{if(sessionStorage.getItem('portfolio.paused')==='1')playing=false}catch{}update()});
+ pause.addEventListener('click',()=>{
+   playing=!playing;
+   try{if(playing)sessionStorage.removeItem('portfolio.paused');else sessionStorage.setItem('portfolio.paused','1')}catch{}
+   update();
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted)update()});
+ q('.lang').addEventListener('click',update);
+ resize();update();
+})();
+
+(()=>{
+ const dialog=document.querySelector('#figzoom');
+ const figures=Array.from(dialog.querySelectorAll('figure'));
+ for(const button of document.querySelectorAll('button[data-figure]')){
+  button.addEventListener('click',()=>{
+   const figure=figures.find(el=>el.dataset.large===button.dataset.figure);
+   if(!figure)return;
+   for(const el of figures)el.hidden=el!==figure;
+   document.querySelector('#fig-head').textContent=document.documentElement.lang==='en'?figure.dataset.titleEn:figure.dataset.titleZh;
+   dialog.showModal();dialog.scrollTop=0;
+  });
+ }
+ dialog.addEventListener('click',e=>{
+   if(e.target!==dialog)return;
+   const r=dialog.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+ });
+})();
+
+</script>
+</body>
+</html>
